@@ -342,7 +342,7 @@ function hover(box,at){const t=document.createElement('div');t.className='tip';b
 const gl=g=>g>20?'ekki á tímabilinu':`${2027+g}`;
 function lines(){const box=$('cR'),w=box.clientWidth||600,L=38,R=104,G=v('G'),W=v('W'),N=$('n25').checked?25:$('n20').checked?20:15,
   // atburðir á tímabilinu: [ártal, texti, tegund]. Lóðrétt lína við hvern, og heitið í eigin línu fyrir ofan
-  ev=[...(G<21?[[2027+G,'Rafmagn kemur',1]]:[]),...(W<2048?[[W,'Rekinn er búinn']]:[]),...(N>15?[[2042,'Rafhlöður ónýtar']]:[[2042,'Tímabilinu lýkur']]),...(N>20?[[2047,'Varmadæla, ketill og kamína ónýt']]:N>15?[[2047,'Tímabilinu lýkur']]:[])].sort((a,b)=>a[0]-b[0]),
+  ev=[...(G<21?[[2027+G,'Rafmagn kemur',1]]:[]),...(W<2048?[[W,'Rekinn er búinn']]:[]),...(N<20?[[2042,'Tímabilinu lýkur']]:G>15?[[2042,'Rafhlöður ónýtar']]:[]),...(N>20?[[2047,'Varmadæla, ketill og kamína ónýt']]:N>15?[[2047,'Tímabilinu lýkur']]:[])].sort((a,b)=>a[0]-b[0]),
   far=W>2047&&W<2061,T=14+19*(ev.length+far),H=T+326,B=52,KS=ID,all=[...Array(20)].map((_,i)=>calc(i+1).r);
  const vals=all.flatMap(r=>KS.map(k=>r[k].kw)),lo=0,hi=Math.max(60,Math.ceil(Math.max(...vals)/20)*20),stp=hi>300?100:hi>120?40:20;
  const X=g=>L+(g-1)/19*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B);let s='';
