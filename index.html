@@ -146,7 +146,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <p><span>Svarið fer eftir því hvenær rafmagn kemur frá virkjun, hve lengi rekinn dugar og hve mikið húsið er notað. Breyttu forsendunum og sjáðu hvernig samanburðurinn breytist.</span></p>
 <div class="two" style="margin-top:24px"><div>
 <label class="rng">Rafmagn kemur <b id="oG"></b><input type="range" id="G" min="1" max="21" value="10"></label>
-<div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="21">Aldrei</button></div>
+<div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="21">Ekki á tímabilinu</button></div>
 <label class="rng">Verð á rafmagni þegar það kemur <b id="oP"></b><input type="range" id="P" min="5" max="40" value="20"></label>
 <fieldset><legend>Tímabil sem reiknað er yfir</legend><div class="pick"><label><input type="radio" name="N" id="n15" checked><span>15 ár</span></label><label><input type="radio" name="N" id="n20"><span>20 ár</span></label><label><input type="radio" name="N" id="n25"><span>25 ár</span></label></div></fieldset>
 <label class="rng">Rekinn er búinn <b id="oW"></b><input type="range" id="W" min="2030" max="2061" value="2060"></label>
@@ -162,7 +162,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <div id="cT"></div>
 <h3 style="margin-top:26px">Hvað kostar hver kílóvattstund?</h3>
 <p>Hver punktur á línunum svarar spurningunni: <b>Hvað kostar kílóvattstundin að jafnaði á tímabilinu ef rafmagn kemur þetta ár?</b></p>
-<p class="s dim">Stofnkostnaður er með, en aðeins sá hluti sem nýtist á tímabilinu. Línurnar sýna ekki verðhækkun milli ára. „Bíða“ hækkar til hægri af því að þá er hitað lengur með gasi. Lægra er betra. Húsið þarf um 70 kWst á dag. Strikalína: verð á rafmagni þegar það kemur.</p>
+<p class="s dim">Stofnkostnaður er með, en aðeins sá hluti sem nýtist á tímabilinu. Línurnar sýna ekki verðhækkun milli ára. „Bíða“, kamína og viðarketill hækka til hægri af því að þá er hitað lengur með gasi. Stöku punktarnir lengst til hægri sýna hvað gerist ef rafmagn kemur ekki á tímabilinu. Lægra er betra. Húsið þarf um 70 kWst á dag. Strikalína: verð á rafmagni þegar það kemur.</p>
 <div class="chart" id="cR"></div>
 
 </div></div>
@@ -217,7 +217,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section class="deep">
-<div class="two"><div><h2>Hvenær kemur rafmagn?</h2><p class="dim">Enginn veit það með vissu. Þess vegna er hægt að prófa öll ártöl, líka „aldrei“, í samanburðinum hér að ofan.</p></div>
+<div class="two"><div><h2>Hvenær kemur rafmagn?</h2><p class="dim">Enginn veit það með vissu. Þess vegna er hægt að prófa öll ártöl, líka að rafmagn komi ekki á tímabilinu, í samanburðinum hér að ofan.</p></div>
 <div><h3>Hvalárvirkjun</h3><p>55 MW virkjun. Framkvæmdaleyfi fyrsta áfanga var fellt úr gildi vorið 2026. VesturVerk segir að framleiðsla gæti hafist 2031 ef allt gengur upp (<a href="https://bb.is/2026/07/hvalarvirkjun-undirbuningur-i-fullum-gangi/">bb.is, júlí 2026</a>). Virkjun í firðinum tryggir þó ekki heimtaug að húsinu.</p></div></div>
 </section>
 
@@ -327,22 +327,22 @@ function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),p=v
  return{r,N,g,af,heat,tn}}
 function tipOn(box,t){t.style.display='block';return(x,y,s)=>{t.textContent=s;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(-10,y-t.offsetHeight-12)+'px'}}
 function hover(box,at){const t=document.createElement('div');t.className='tip';box.append(t);const f=ev=>{const b=box.getBoundingClientRect(),a=at(ev.clientX-b.left);if(!a)return;tipOn(box,t)(...a)};const s=box.querySelector('svg');s.onpointermove=f;s.onpointerdown=f;s.onpointerleave=()=>t.style.display='none'}
-const gl=g=>g>20?'aldrei':`${2027+g}`;
+const gl=g=>g>20?'ekki á tímabilinu':`${2027+g}`;
 function lines(){const box=$('cR'),w=box.clientWidth||600,H=342,L=38,R=104,T=16,B=52,KS=ID,all=[...Array(21)].map((_,i)=>calc(i+1).r);
  const vals=all.flatMap(r=>KS.map(k=>r[k].kw)),lo=0,hi=Math.max(60,Math.ceil(Math.max(...vals)/20)*20),stp=hi>300?100:hi>120?40:20;
- const X=g=>L+(g-1)/20*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B),G=v('G');let s='';
+ const X=g=>L+(g>20?21.5:g-1)/21.5*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B),G=v('G');let s='';
  for(let q=lo;q<=hi;q+=stp)s+=`<path d="M${L} ${Y(q)}H${w-R}" stroke="var(--line)" stroke-width="${1}"/><text x="${L-6}" y="${Y(q)+4}" text-anchor="end">${nf(q)}</text>`;
  s+=`<path d="M${L} ${Y(v('P'))}H${w-R}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
  for(const g of w<480?[4,10,21]:[4,8,13,21])s+=`<text x="${X(g)}" y="${H-30}" text-anchor="middle">${gl(g)}</text>`;
  s+=`<text x="${(L+w-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">Ef rafmagn kemur árið …</text>`;
  s+=`<path d="M${X(G)} ${T}V${H-B}" stroke="var(--red)" stroke-width="2"/>`;
  const lab=KS.map(k=>({k,y:Y(all[20][k].kw)})).sort((a,b)=>a.y-b.y);lab.forEach((l,i)=>{if(i)l.y=Math.max(l.y,lab[i-1].y+17)});const ov=lab[lab.length-1].y-(H-B);if(ov>0)lab.forEach(l=>l.y-=ov);for(let i=lab.length-2;i>=0;i--)lab[i].y=Math.min(lab[i].y,lab[i+1].y-17);
- for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].kw).toFixed(1)).join('L')}"/><circle cx="${X(G)}" cy="${Y(all[G-1][k].kw)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`;
+ for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.slice(0,20).map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].kw).toFixed(1)).join('L')}"/><circle cx="${X(21)}" cy="${Y(all[20][k].kw)}" r="4" fill="var(--${k})"/><circle cx="${X(G)}" cy="${Y(all[G-1][k].kw)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`;
  s+=lab.map(l=>`<path d="M${w-R+4} ${l.y}h9" stroke="var(--${l.k})" stroke-width="4"/><text x="${w-R+17}" y="${l.y+4}" style="fill:var(--ink)">${O[l.k].s}</text>`).join('');
  box.innerHTML=`<svg height="${H}" role="img" aria-label="Kostnaður á kílóvattstund í fimm leiðum eftir því hvenær rafmagn kemur. Tölurnar eru í textanum og töflunni fyrir neðan.">${s}</svg>`;
- hover(box,x=>{const g=Math.max(1,Math.min(21,Math.round((x-L)/(w-L-R)*20)+1));return[X(g),70,`Rafmagn ${g>20?'kemur aldrei':'kemur '+gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].kw)} kr.`).join('\n')]})}
+ hover(box,x=>{const g=Math.max(1,Math.min(21,Math.round((x-L)/(w-L-R)*21.5)+1));return[X(g),70,`Rafmagn ${'kemur '+gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].kw)} kr.`).join('\n')]})}
 function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
- $('oG').textContent=G>20?'aldrei':`${2027+G}, eftir ${ara(G)}`;$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));
+ $('oG').textContent=G>20?'ekki á tímabilinu':`${2027+G}, eftir ${ara(G)}`;$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));
  const mx=Math.max(...ID.map(k=>r[k].inv+r[k].run));
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(${g>=N?`gas öll ${N} árin`:`gas í ${g} ár, svo varmadæla í ${af} ár`})</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)+(q.fc?' að jafnaði':'')}</td><td data-l="Kostnaður á kWst">${nf(q.kw)} kr.</td><td data-l="Hitar húsið">${nf(q.f*100)}%${q.fc?`, þar af ${nf(q.wf*100)}% með viði`:''}${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
