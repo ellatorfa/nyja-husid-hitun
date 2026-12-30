@@ -151,7 +151,6 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <fieldset><legend>Tímabil sem reiknað er yfir</legend><div class="pick"><label><input type="radio" name="N" id="n15" checked><span>15 ár</span></label><label><input type="radio" name="N" id="n20"><span>20 ár</span></label><label><input type="radio" name="N" id="n25"><span>25 ár</span></label></div></fieldset>
 <label class="rng">Virði hita og rafmagns þangað til <b id="oV"></b><input type="range" id="V" min="0" max="60" step="5" value="35"></label>
 <label class="rng">Rekinn er búinn <b id="oW"></b><input type="range" id="W" min="2030" max="2061" value="2060"></label>
-<label class="rng">Gas hitar á biðtímanum <b id="oY"></b><input type="range" id="Y" min="0" max="100" step="5" value="50"></label>
 <label class="rng">Dagar í húsinu á ári <b id="oD"></b><input type="range" id="D" min="30" max="150" value="76"></label>
 <label class="chk"><input type="checkbox" id="ak" checked>Reikna með sérferðum á Norðurfjörð eftir gasi</label>
 <label class="chk"><input type="checkbox" id="sty" checked>Reikna með 1,5 m.kr. styrk til varmadælu</label>
@@ -312,7 +311,7 @@ function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),V=v
   let pay=Infinity;for(let n=1;n<100;n++)if(dv*V*J(n)-maint*n>=inv){pay=n;break}
   return{k,inv,ann:maint,run:maint*N+R,roi:(ben-maint*N-R)/inv*100,pay,f}};
  // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
- const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900,kut=(vg+hg)/7495,
+ const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900,gf=.5,hg=(heat-9*D)*gf*GK,gt=vh+28900,kut=(vg+hg)/7495,
   // ferð á Norðurfjörð: um 40 km fram og til baka á 150 kr/km (akstursgjald ríkisins 2026); mest ein á viku, annars tveir kútar í ferð
   ferd=k=>$('ak').checked?Math.min(D/7,k/2)*6000:0,vf=vg+ferd(vg/7495),ga=vg+hg+gt*.01+ferd(kut);
  const batt=v('raf')*402419*F,rk=raf(v('sel'),v('raf'));
@@ -340,7 +339,7 @@ function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(gas í ${g>=N?'öll '+N:g} ár)</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)}</td><td data-l="Uppgreiðsla án virkjunar">${k==='W'?'á ekki við':q.pay>99?'aldrei':nf(q.pay)+' ár'}</td><td data-l="Hitar húsið">${nf(q.f*100)}%${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
  const best=['A','B','K','M'].sort((a,b)=>r[b].roi-r[a].roi);
- $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn minnki jafnt og þétt og klárist árið ${v('W')}`}. ${v('W')>2060?'':`Viðarketill hitar þá að jafnaði ${nf(r.K.f*100)}% af húsinu yfir tímabilið og minna með hverju ári. `} ${best[0]==='A'?`Nýr viðarketill skilar ${nf(r.K.roi)} kr. Varmadælan`:`Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri.`;$('oY').textContent=v('Y')+'% af húsinu';
+ $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn minnki jafnt og þétt og klárist árið ${v('W')}`}. ${v('W')>2060?'':`Viðarketill hitar þá að jafnaði ${nf(r.K.f*100)}% af húsinu yfir tímabilið og minna með hverju ári. `} ${best[0]==='A'?`Nýr viðarketill skilar ${nf(r.K.roi)} kr. Varmadælan`:`Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri, miðað við að gasofninn haldi hlýju í um helmingi hússins.`;
  $('wK').textContent=nf(c.tn(1),1);$('wM').textContent=nf(c.tn(.35),1);lines()}
 
 /* ---- hermun ---- */
