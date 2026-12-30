@@ -153,12 +153,12 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <label class="rng">Rekinn er búinn <b id="oW"></b><input type="range" id="W" min="2030" max="2061" value="2060"></label>
 <label class="rng">Gas hitar á biðtímanum <b id="oY"></b><input type="range" id="Y" min="0" max="100" step="5" value="50"></label>
 <label class="rng">Dagar í húsinu á ári <b id="oD"></b><input type="range" id="D" min="30" max="150" value="76"></label>
-<label class="rng">Viðbót fyrir iðnaðarmenn og flutning <b id="oX"></b><input type="range" id="X" min="0" max="50" step="5" value="0"></label>
 <label class="chk"><input type="checkbox" id="ak" checked>Reikna með sérferðum á Norðurfjörð eftir gasi</label>
 <label class="chk"><input type="checkbox" id="sty" checked>Reikna með 1,5 m.kr. styrk til varmadælu</label>
 <p class="s dim">Fjöldi sella og rafhlaða kemur úr <a href="#sol">reiknivélinni hér á eftir</a>. Vanti rafmagn þar skilar varmadælan minni hita hér.</p>
 </div><div>
 <h3>Heildarkostnaður yfir tímabilið</h3>
+<p><b>Vinna iðnaðarmanna og flutningur á efni eru ekki með í tölunum.</b> Sá kostnaður bætist við og er mishár eftir leiðum.</p>
 <p class="s dim">Dökkt: stofnkostnaður eftir styrk. Ljóst: rekstur, gas, akstur eftir gasi og endurnýjun, og varmadæla þegar rafmagn kemur ef beðið er.</p>
 <div id="cT"></div>
 <h3 style="margin-top:26px">Hvað skila sér margar krónur af hverjum 100?</h3>
@@ -305,19 +305,19 @@ function plan(){const i=['M','B','A'].findIndex(k=>$('gr'+k).checked),k='MBA'[i]
 let th=1; // hlutfall orkuþarfar sem sól og rafhlöður anna, úr hermuninni
 const v=i=>+$(i).value,F=.93;
 const raf=(s,b)=>2962284+(b-2)*402419*F+(s-20)*41524*F;
-function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),x=1+v('X')/100,V=v('V'),p=v('P'),g=Math.min(G>20?99:G,N),af=N-g;
+function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),V=v('V'),p=v('P'),g=Math.min(G>20?99:G,N),af=N-g;
  const heat=D*(60.4*(v('inn')-1.2)/18.8+9),el=2*D,st=$('sty').checked?1.5e6:0,tn=f=>heat*f/3112.5,T=v('W')>2060?1e9:v('W')-2027,I=n=>{const t=Math.min(n,T);return t-t*t/(2*T)};
  // I(n): samanlögð viðarár fram að ári n, þegar rekinn minnkar jafnt og þétt úr 100% í dag í 0 eftir T ár
  const mkR=(k,inv,ann,ren,life,elec)=>{const J=elec?n=>n:I,f=O[k].f*(elec?th:I(N)/N),dv=elec?heat*f+el:heat*O[k].f,R=N>life?ren:0,maint=inv*.01+ann,ben=dv*(V*J(g)+p*(J(N)-J(g)));
   let pay=Infinity;for(let n=1;n<100;n++)if(dv*V*J(n)-maint*n>=inv){pay=n;break}
   return{k,inv,ann:maint,run:maint*N+R,roi:(ben-maint*N-R)/inv*100,pay,f}};
  // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
- const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900*x,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900*x,kut=(vg+hg)/7495,
+ const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900,kut=(vg+hg)/7495,
   // ferð á Norðurfjörð: um 40 km fram og til baka á 150 kr/km (akstursgjald ríkisins 2026); mest ein á viku, annars tveir kútar í ferð
   ferd=k=>$('ak').checked?Math.min(D/7,k/2)*6000:0,vf=vg+ferd(vg/7495),ga=vg+hg+gt*.01+ferd(kut);
- const batt=v('raf')*402419*F*x,rk=raf(v('sel'),v('raf'))*x;
- const r={A:mkR('A',1179150*x+rk-st,0,1179150*x+(g>15?batt:0),15,1),B:mkR('B',9e5*x+vh+rk-st,vf,9e5*x+vh+(g>15?batt:0),15,1),K:mkR('K',1.5e6*x,0,1.5e6*x,20),M:mkR('M',9e5*x+vh,vf,0,20)};
- const wi=af?1179150*x:0,wa=(heat/v('cop')+el)*p+11792*x;r.W={k:'W',inv:gt,ann:af?wa:0,run:wi+(af>15?1179150*x:0)+af*wa+g*ga+(g>15?gt:0),f:gf,g,ga,kut,akst:ferd(kut)};
+ const batt=v('raf')*402419*F,rk=raf(v('sel'),v('raf'));
+ const r={A:mkR('A',1179150+rk-st,0,1179150+(g>15?batt:0),15,1),B:mkR('B',9e5+vh+rk-st,vf,9e5+vh+(g>15?batt:0),15,1),K:mkR('K',1.5e6,0,1.5e6,20),M:mkR('M',9e5+vh,vf,0,20)};
+ const wi=af?1179150:0,wa=(heat/v('cop')+el)*p+11792;r.W={k:'W',inv:gt,ann:af?wa:0,run:wi+(af>15?1179150:0)+af*wa+g*ga+(g>15?gt:0),f:gf,g,ga,kut,akst:ferd(kut)};
  return{r,N,g,af,heat,tn}}
 function tipOn(box,t){t.style.display='block';return(x,y,s)=>{t.textContent=s;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(-10,y-t.offsetHeight-12)+'px'}}
 function hover(box,at){const t=document.createElement('div');t.className='tip';box.append(t);const f=ev=>{const b=box.getBoundingClientRect(),a=at(ev.clientX-b.left);if(!a)return;tipOn(box,t)(...a)};const s=box.querySelector('svg');s.onpointermove=f;s.onpointerdown=f;s.onpointerleave=()=>t.style.display='none'}
@@ -335,7 +335,7 @@ function lines(){const box=$('cR'),w=box.clientWidth||600,H=320,L=38,R=104,T=16,
  box.innerHTML=`<svg height="${H}" role="img" aria-label="Arðsemi fjögurra leiða eftir því hvenær rafmagn kemur. Tölurnar eru í textanum og töflunni fyrir neðan.">${s}</svg>`;
  hover(box,x=>{const g=Math.max(1,Math.min(21,Math.round((x-L)/(w-L-R)*20)+1));return[X(g),70,`Rafmagn ${g>20?'kemur aldrei':'kemur '+gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].roi)} kr.`).join('\n')]})}
 function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
- $('oG').textContent=G>20?'aldrei':`${2027+G}, eftir ${ara(G)}`;$('oV').textContent=v('V')+' kr/kWst';$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));$('oX').textContent=v('X')+'%';
+ $('oG').textContent=G>20?'aldrei':`${2027+G}, eftir ${ara(G)}`;$('oV').textContent=v('V')+' kr/kWst';$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));
  const mx=Math.max(...ID.map(k=>r[k].inv+r[k].run));
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(gas í ${g>=N?'öll '+N:g} ár)</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)}</td><td data-l="Uppgreiðsla án virkjunar">${k==='W'?'á ekki við':q.pay>99?'aldrei':nf(q.pay)+' ár'}</td><td data-l="Hitar húsið">${nf(q.f*100)}%${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
