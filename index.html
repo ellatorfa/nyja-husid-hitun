@@ -58,7 +58,7 @@ h1{text-wrap:balance}.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1f
 /* tölur */
 .big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em}
 .figs{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:22px}.figs>div{flex:1 1 150px}.figs .big{font-size:clamp(32px,4vw,46px)}
-.hb{margin:0 0 16px}.hb>div:first-child{display:flex;justify-content:space-between;gap:12px}.hb b{white-space:nowrap;flex:none}.bar{display:flex;gap:2px;height:22px;margin-top:4px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
+.hb{margin:0 0 16px}.gv{margin-bottom:9px}.gv .bar{height:10px;margin-top:2px}.hb>div:first-child{display:flex;justify-content:space-between;gap:12px}.hb b{white-space:nowrap;flex:none}.bar{display:flex;gap:2px;height:22px;margin-top:4px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
 .days{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin:6px 0 8px}.days i{aspect-ratio:1;border-radius:2px;background:var(--sun)}.days i.x{background:var(--red)}
 .chart{position:relative;margin-bottom:8px}.chart svg{width:100%;display:block;overflow:visible}.chart text{fill:var(--dim);font-size:13px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;white-space:pre-line;display:none;z-index:3;width:max-content;max-width:230px}
@@ -76,7 +76,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <h1>Hvernig hitum við Nýja Húsið?</h1>
 <p><span>Ketillinn gaf sig og ekkert rafmagn er í Ófeigsfirði. Hér má skoða fimm leiðir, breyta forsendum og mynda sér skoðun áður en við tölum saman.</span></p>
 <p><b>Síðan er byggð á útreikningum frá Torfa Guðmundssyni.</b></p>
-<nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
+<nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#gas">Gas</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
 </div>
 <img src="myndir/gardur.jpg" width="1024" height="768" alt="Rekaviðardrumbur á grasflöt við trégirðingu, klettabelti og blár himinn að baki">
 </div>
@@ -154,11 +154,12 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <label class="rng">Gas hitar á biðtímanum <b id="oY"></b><input type="range" id="Y" min="0" max="100" step="5" value="50"></label>
 <label class="rng">Dagar í húsinu á ári <b id="oD"></b><input type="range" id="D" min="30" max="150" value="76"></label>
 <label class="rng">Viðbót fyrir iðnaðarmenn og flutning <b id="oX"></b><input type="range" id="X" min="0" max="50" step="5" value="0"></label>
+<label class="chk"><input type="checkbox" id="ak" checked>Reikna með sérferðum á Norðurfjörð eftir gasi</label>
 <label class="chk"><input type="checkbox" id="sty" checked>Reikna með 1,5 m.kr. styrk til varmadælu</label>
 <p class="s dim">Fjöldi sella og rafhlaða kemur úr <a href="#sol">reiknivélinni hér á eftir</a>. Vanti rafmagn þar skilar varmadælan minni hita hér.</p>
 </div><div>
 <h3>Heildarkostnaður yfir tímabilið</h3>
-<p class="s dim">Dökkt: stofnkostnaður eftir styrk. Ljóst: rekstur, gas og endurnýjun, og varmadæla þegar rafmagn kemur ef beðið er.</p>
+<p class="s dim">Dökkt: stofnkostnaður eftir styrk. Ljóst: rekstur, gas, akstur eftir gasi og endurnýjun, og varmadæla þegar rafmagn kemur ef beðið er.</p>
 <div id="cT"></div>
 <h3 style="margin-top:26px">Hvað skila sér margar krónur af hverjum 100?</h3>
 <p class="s dim">Lárétt: hvenær rafmagn kemur. Fyrir ofan 100 borgar leiðin sig upp á tímabilinu.</p>
@@ -168,7 +169,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <div class="scroll" style="margin-top:22px"><table class="stack" id="tb"><thead><tr><th>Leið</th><th>Stofnkostnaður</th><th>Kostnaður á hvern dag með hita</th><th>Rekstur á ári</th><th>Uppgreiðsla án virkjunar</th><th>Hitar húsið að jafnaði</th></tr></thead><tbody></tbody></table></div>
 <p id="econ" style="margin-top:18px"></p>
 <p><b>Verð á katli og kamínu er áætlun, ekki tilboð.</b> 1,5 m.kr. fyrir ketil er úr skjali hússins og 900.000 kr. fyrir kamínu er ágiskun. Við kamínu og loft-í-loft dælu bætist gashitari fyrir vatn á 124.900 kr.</p>
-<p class="s dim"><span>Skil og uppgreiðsla miðast við virði hitans sem þú velur, ekki sparnað frá því sem var. Rekaviðurinn er ókeypis, svo varmadæla sparar engar krónur á móti honum. Sé virðið stillt á 20 kr/kWst er miðað við keypt rafmagn af almennu neti. Ekki er reiknað með keyptum eldivið, því of langt og dýrt er að flytja hann. Rekinn er látinn minnka jafnt og þétt úr fullri viðarþörf í dag í ekki neitt á árinu sem þú velur. Sjálfgefið ártal, 2060, er úr spá um að reki til Íslands gæti hætt þá. Enginn hefur mælt hve mikið er eftir í fjörunni. Eftir því sem rekinn minnkar verður húsið kaldara. Viðurinn er sóttur á rekann og ættin sér sjálf um að saga og höggva, svo hann er reiknaður án kostnaðar. Ágiskanir, ekki úr gögnum hússins: virði hita (35 kr/kWst, svipað og <a href="https://heidmork.is/verslun/">ódýr keyptur viður</a> myndi kosta án flutnings) og hve stóran hluta hússins kamína, loft-í-loft dæla og gasofn hita. Gasið er reiknað á <a href="https://www.neytandinn.is/i/dictionary-entry/id-121061">7.495 kr. fyrir 10 kg</a> (júlí 2026), sem gerir um 58 kr. á kWst. Verð á <a href="https://bilaroghjolhysi.is/vara/gasofn-windflame-42kw/">gasofni</a> og <a href="https://bilaroghjolhysi.is/vara/gasvatnshitari-pro-lx-11l/">gashitara fyrir vatn</a> er úr vefverslun, án uppsetningar og flutnings.</span></p>
+<p class="s dim"><span>Skil og uppgreiðsla miðast við virði hitans sem þú velur, ekki sparnað frá því sem var. Rekaviðurinn er ókeypis, svo varmadæla sparar engar krónur á móti honum. Sé virðið stillt á 20 kr/kWst er miðað við keypt rafmagn af almennu neti. Ekki er reiknað með keyptum eldivið, því of langt og dýrt er að flytja hann. Rekinn er látinn minnka jafnt og þétt úr fullri viðarþörf í dag í ekki neitt á árinu sem þú velur. Sjálfgefið ártal, 2060, er úr spá um að reki til Íslands gæti hætt þá. Enginn hefur mælt hve mikið er eftir í fjörunni. Eftir því sem rekinn minnkar verður húsið kaldara. Viðurinn er sóttur á rekann og ættin sér sjálf um að saga og höggva, svo hann er reiknaður án kostnaðar. Ágiskanir, ekki úr gögnum hússins: virði hita (35 kr/kWst, svipað og <a href="https://heidmork.is/verslun/">ódýr keyptur viður</a> myndi kosta án flutnings) og hve stóran hluta hússins kamína, loft-í-loft dæla og gasofn hita. Gasið er reiknað á <a href="https://www.neytandinn.is/i/dictionary-entry/id-121061">7.495 kr. fyrir 10 kg</a> (júlí 2026), sem gerir um 58 kr. á kWst. Verð á <a href="https://bilaroghjolhysi.is/vara/gasofn-windflame-42kw/">gasofni</a> og <a href="https://bilaroghjolhysi.is/vara/gasvatnshitari-pro-lx-11l/">gashitara fyrir vatn</a> er úr vefverslun, án uppsetningar og flutnings. Akstur eftir gasi er reiknaður á <a href="https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026/05/31/Akstursgjald-rikisstarfsmanna-auglysing-nr.-1-2026">150 kr/km</a>, um 40 km fram og til baka.</span></p>
 </section>
 
 
@@ -185,6 +186,16 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <h3>Dagar úr um 5°C í 20°C, frá 1. júní</h3><div id="up"></div>
 <p class="s dim">Dökkt: dæmigert sumar. Ljóst: hægasta sumarið af 25. Ketillinn er reiknaður á 5 kW allan sólarhringinn. Hve miklum kulda steypan heldur er gróft mat, svo dagarnir gætu verið um 40% færri eða fleiri. Kamína er ekki reiknuð.</p>
 <p>Varmadælu mætti setja í gang úr síma um viku fyrir komu, ef húsið er nettengt. Ketil og kamínu þarf einhver að kynda á staðnum.</p></div></div>
+</section>
+
+<section class="soft" id="gas">
+<div class="two"><div><h2>Ef beðið er: hve mikið gas sækir hver ábúandi?</h2>
+<p>Gasið fæst í versluninni á Norðurfirði, 30 mínútna akstur hvora leið. Ábúendur skiptast á vikulega, svo hver og einn þarf að sækja kúta fyrir sína viku.</p>
+<div class="figs"><div><div class="big" id="gK"></div><span class="s">kg af gasi á viku að jafnaði</span></div><div><div class="big" id="gN"></div><span class="s">tíu kílóa kútar á viku</span></div><div><div class="big">1 klst.</div><span class="s">akstur fram og til baka</span></div></div>
+<p id="gT"></p>
+<p class="s dim">Miðað við að gas hiti <span id="gY"></span> af húsinu og allt vatn. Því má breyta í <a href="#hagkvaemni">samanburðinum</a>.</p></div>
+<div><h3>Áætlun fyrir hverja viku</h3><div id="gV"></div>
+<p class="s dim">Vikurnar fylgja meðalhita síðustu 25 sumra. Kútafjöldinn er það sem þarf að sækja svo gasið klárist ekki, og afgangur nýtist næsta ábúanda. Ekki er reiknað með aukagasi til að ná kuldanum úr húsinu fyrstu dagana, svo fyrsti ábúandinn ætti að taka einn kút til viðbótar.</p></div></div>
 </section>
 
 <section>
@@ -311,10 +322,12 @@ function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),x=1
   let pay=Infinity;for(let n=1;n<100;n++)if(dv*V*J(n)-maint*n>=inv){pay=n;break}
   return{k,inv,ann:maint,run:maint*N+R,roi:(ben-maint*N-R)/inv*100,pay,f}};
  // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
- const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900*x,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900*x,ga=vg+hg+gt*.01;
+ const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900*x,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900*x,kut=(vg+hg)/7495,
+  // ferð á Norðurfjörð: um 40 km fram og til baka á 150 kr/km (akstursgjald ríkisins 2026); mest ein á viku, annars tveir kútar í ferð
+  ferd=k=>$('ak').checked?Math.min(D/7,k/2)*6000:0,vf=vg+ferd(vg/7495),ga=vg+hg+gt*.01+ferd(kut);
  const batt=v('raf')*402419*F*x,rk=raf(v('sel'),v('raf'))*x;
- const r={A:mkR('A',1179150*x+rk-st,0,1179150*x+(g>15?batt:0),15,1),B:mkR('B',9e5*x+vh+rk-st,vg,9e5*x+vh+(g>15?batt:0),15,1),K:mkR('K',1.5e6*x,0,1.5e6*x,20),M:mkR('M',9e5*x+vh,vg,0,20)};
- const wi=af?1179150*x:0,wa=(heat/v('cop')+el)*p+11792*x;r.W={k:'W',inv:gt,ann:af?wa:0,run:wi+(af>15?1179150*x:0)+af*wa+g*ga+(g>15?gt:0),f:gf,g,ga,kut:ga&&(vg+hg)/7495};
+ const r={A:mkR('A',1179150*x+rk-st,0,1179150*x+(g>15?batt:0),15,1),B:mkR('B',9e5*x+vh+rk-st,vf,9e5*x+vh+(g>15?batt:0),15,1),K:mkR('K',1.5e6*x,0,1.5e6*x,20),M:mkR('M',9e5*x+vh,vf,0,20)};
+ const wi=af?1179150*x:0,wa=(heat/v('cop')+el)*p+11792*x;r.W={k:'W',inv:gt,ann:af?wa:0,run:wi+(af>15?1179150*x:0)+af*wa+g*ga+(g>15?gt:0),f:gf,g,ga,kut,akst:ferd(kut)};
  return{r,N,g,af,heat,tn}}
 function tipOn(box,t){t.style.display='block';return(x,y,s)=>{t.textContent=s;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(-10,y-t.offsetHeight-12)+'px'}}
 function hover(box,at){const t=document.createElement('div');t.className='tip';box.append(t);const f=ev=>{const b=box.getBoundingClientRect(),a=at(ev.clientX-b.left);if(!a)return;tipOn(box,t)(...a)};const s=box.querySelector('svg');s.onpointermove=f;s.onpointerdown=f;s.onpointerleave=()=>t.style.display='none'}
@@ -337,8 +350,21 @@ function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(gas í ${g>=N?'öll '+N:g} ár)</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)}</td><td data-l="Uppgreiðsla án virkjunar">${k==='W'?'á ekki við':q.pay>99?'aldrei':nf(q.pay)+' ár'}</td><td data-l="Hitar húsið">${nf(q.f*100)}%${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
  const best=['A','B','K','M'].sort((a,b)=>r[b].roi-r[a].roi);
- $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn minnki jafnt og þétt og klárist árið ${v('W')}`}. ${v('W')>2060?'':`Viðarketill hitar þá að jafnaði ${nf(r.K.f*100)}% af húsinu yfir tímabilið og minna með hverju ári. `} ${best[0]==='A'?`Nýr viðarketill skilar ${nf(r.K.roi)} kr. Varmadælan`:`Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kostar gasið um ${kr(r.W.ga)} á ári. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri.`;$('oY').textContent=v('Y')+'% af húsinu';
+ $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn minnki jafnt og þétt og klárist árið ${v('W')}`}. ${v('W')>2060?'':`Viðarketill hitar þá að jafnaði ${nf(r.K.f*100)}% af húsinu yfir tímabilið og minna með hverju ári. `} ${best[0]==='A'?`Nýr viðarketill skilar ${nf(r.K.roi)} kr. Varmadælan`:`Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri.`;$('oY').textContent=v('Y')+'% af húsinu';
  $('wK').textContent=nf(c.tn(1),1);$('wM').textContent=nf(c.tn(.35),1);lines()}
+
+/* ---- gas á viku ---- */
+const MAN=['júní','júlí','ágúst','september','október'],ML=[30,31,31,30,31];
+const dm=i=>{let m=0;while(i>=ML[m]&&m<4)i-=ML[m++];return[i+1,MAN[m]]};
+let vh25=null; // varmatap hverrar viku yfir 25 sumur, vika 0 hefst 1. júní
+function gasvika(){const D=v('D'),n=Math.ceil(D/7),gf=v('Y')/100,hus=60.4*(v('inn')-1.2)/18.8*gf/12.87,vatn=9/.85/12.87;
+ if(gogn&&!vh25)vh25=[...Array(15)].map((_,w)=>{let t=0,k=0;for(const a of Object.values(gogn.ar))for(let i=(31+w*7)*24;i<(38+w*7)*24;i++)if(a.t10[i]!=null){t+=a.t10[i]/10;k++}return k?t/k:null});
+ const p={einangrun:true,innihiti:v('inn')},dg=w=>w<n-1?7:D-7*(n-1),raw=[...Array(n)].map((_,w)=>vh25&&vh25[Math.min(w,14)]!=null?lik.varmatap(vh25[Math.min(w,14)],p):1),
+ mean=raw.reduce((a,q,w)=>a+q*dg(w),0)/D,kg=raw.map((q,w)=>(hus*q/mean+vatn)*dg(w)),mx=Math.max(...kg);
+ let cum=0,sott=0;const ku=kg.map(q=>{cum+=q;const c=Math.ceil(cum/10-1e-9)-sott;sott+=c;return c}),lo=Math.min(...ku),hi=Math.max(...ku);
+ $('gK').textContent=nf(cum/D*7);$('gN').textContent=nf(cum/D*.7,1);$('gY').textContent=v('Y')+'%';
+ $('gT').innerHTML=`<b>Hver ábúandi sækir ${lo===hi?lo:lo+' til '+hi} ${hi===1?'kút':'kúta'}.</b> Fullur kútur vegur um 15 kg, svo mest eru það um ${hi*15} kg í bílinn. Gasið kostar um ${kr(cum/D*7*749.5)} á viku. Sé farin sérferð bætast við um 6.000 kr. í akstur, en hún sparast ef gasið er sótt á leiðinni í húsið.`;
+ $('gV').innerHTML=kg.map((q,w)=>{const[a,m]=dm(w*7),[b,k]=dm(w*7+dg(w)-1);return`<div class="hb gv"><div><span>${a}.${m===k?'':' '+m}–${b}. ${k}</span><b>${nf(q)} kg, ${ku[w]===0?'enginn kútur':ku[w]+(ku[w]===1?' kútur':' kútar')}</b></div><div class="bar"><i style="width:${q/mx*100}%;background:var(--W)"></i></div></div>`}).join('')}
 
 /* ---- hermun ---- */
 function warm(a){const c1=x=>Math.min(x,30),mx=Math.max(...a.map(q=>c1(q[2])));$('up').innerHTML=a.map(([n,m,h,c])=>`<div class="hb"><div><span>${n}</span><b>${m>30?'yfir 30':nf(m,1)+'–'+(h>30?'30+':nf(h,1))} dagar</b></div><div class="bar"><i style="width:${c1(m)/mx*100}%;background:var(--${c})"></i><i style="width:${(c1(h)-c1(m))/mx*100}%;background:color-mix(in srgb,var(--${c}) 40%,var(--bg))"></i></div></div>`).join('')}
@@ -368,13 +394,13 @@ function prio(){const w=C.map((_,i)=>v('w'+i)),t=w.reduce((a,b)=>a+b,0);w.forEac
  $('rk').innerHTML=rank.map(({k,s})=>`<div class="hb"><div><span>${O[k].n}</span><b>${nf(s)}%</b></div><div class="bar"><i style="width:${s}%;background:var(--${k})"></i></div></div>`).join('')}
 
 
-let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ()})};
+let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ();gasvika()})};
 document.addEventListener('input',e=>{const i=e.target.id;if(/^(op|lv)/.test(i))scene();else if(/^gr/.test(i))plan();else if(/^w\d/.test(i))prio();else later()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-p],button[data-g]');if(!b)return;const set=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))};if(b.dataset.g)set('G',b.dataset.g);else{const[a,c]=b.dataset.p.split(',');set('sel',a);set('raf',c)}});
 $('tap').innerHTML=[['Loftskipti',34],['Gólf',21],['Veggir',20],['Loft',11],['Gluggar',11],['Hurðir og samskeyti',4]].map(([n,q],i)=>`<div class="hb"><div><span>${n}</span><b>${q}%</b></div><div class="bar"><i style="width:${q/34*100}%;background:var(--${i?'A':'red'})"></i></div></div>`).join('');
-warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();
+warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();gasvika();
 let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;later()}});ro.observe(document.body);
-(async()=>{try{lik=await import('./likan.js');const r=await fetch('vedurgogn.json');if(!r.ok)throw 0;gogn=await r.json();sim();econ()}catch{sleepMsg('Veðurgögnin náðust ekki, svo hermunin er óvirk. Prófaðu að endurhlaða síðuna.')}})();
+(async()=>{try{lik=await import('./likan.js');const r=await fetch('vedurgogn.json');if(!r.ok)throw 0;gogn=await r.json();sim();econ();gasvika()}catch{sleepMsg('Veðurgögnin náðust ekki, svo hermunin er óvirk. Prófaðu að endurhlaða síðuna.')}})();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
