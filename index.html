@@ -153,7 +153,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 
 <section class="soft" id="hagkvaemni">
 <h2>Hvaða leið er hagkvæmust?</h2>
-<p><span>Svarið fer eftir því hvenær rafmagn kemur frá virkjun, hve lengi rekinn dugar og hve mikið húsið er notað. Breyttu forsendunum og sjáðu hvernig samanburðurinn breytist.</span></p>
+<p><span>Svarið fer eftir því hvenær rafmagn kemur frá virkjun, hve lengi rekinn dugir og hve mikið húsið er notað. Breyttu forsendunum og sjáðu hvernig samanburðurinn breytist.</span></p>
 <div class="two" style="margin-top:24px"><div>
 <label class="rng">Rafmagn kemur <b id="oG"></b><input type="range" id="G" min="1" max="21" value="10"></label>
 <div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="21">Ekki á tímabilinu</button></div>
@@ -207,7 +207,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section class="soft" id="sol">
-<div class="hero band l" style="--p:50% 34%;--x:66%"><img src="myndir/melasol.jpg" width="1024" height="768" alt="Tvö gul blóm á mel" loading="lazy"><div class="in"><div><h2>Dugar sólin í Ófeigsfirði?</h2>
+<div class="hero band l" style="--p:50% 20%;--x:75%;--y:8%"><img src="myndir/sol.jpg" width="1024" height="768" alt="Sól lágt á lofti yfir firðinum, geislar speglast í sjónum" loading="lazy"><div class="in"><div><h2>Dugir sólin í Ófeigsfirði?</h2>
 <p><span>Varmadæla þarf rafmagn, líka á nóttunni og þegar þungbúið er. Líkanið keyrir húsið klukkustund fyrir klukkustund í gegnum veðrið 25 síðustu sumur, frá 1. júní til 15. ágúst. Prófaðu að bæta við sellum fyrst og rafhlöðum svo.</span></p></div></div></div>
 <div class="two" style="margin-top:24px"><div>
 <fieldset><legend>Byrja á</legend><div class="pick"><button type="button" data-p="20,2">Kostnaðaráætlun: 20 sellur, 2 rafhlöður</button><button type="button" data-p="20,6">Orkuútreikningur: 20 og 6</button><button type="button" data-p="30,2">Fleiri sellur: 30 og 2</button></div></fieldset>
@@ -317,7 +317,7 @@ const v=i=>+$(i).value,F=.93;
 const raf=(s,b)=>2962284+(b-2)*402419*F+(s-20)*41524*F;
 function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),p=v('P'),g=Math.min(G>20?99:G,N),af=N-g;
  const heat=D*(60.4*(v('inn')-1.2)/18.8+9),el=2*D,st=$('sty').checked?1.5e6:0,tn=f=>heat*f/3112.5,T=v('W')>2060?1e9:v('W')-2027,S=Math.max(0,T-5),I=n=>{const t=Math.max(0,Math.min(n,T)-S);return Math.min(n,S)+t-t*t/(2*(T-S))};
- // I(n): samanlögð viðarár fram að ári n, þegar rekinn dugar að fullu þar til 5 ár eru eftir og minnkar svo jafnt og þétt í 0 eftir T ár
+ // I(n): samanlögð viðarár fram að ári n, þegar rekinn dugir að fullu þar til 5 ár eru eftir og minnkar svo jafnt og þétt í 0 eftir T ár
  // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
  const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900,gf=.5,hg=(heat-9*D)*gf*GK,gt=vh+28900,kut=(vg+hg)/7495,
   // ferð á Norðurfjörð: um 40 km fram og til baka á 150 kr/km (akstursgjald ríkisins 2026); mest ein á viku, annars tveir kútar í ferð
@@ -359,7 +359,7 @@ function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(${g>=N?`gas öll ${N} árin`:`gas í ${g} ár, svo varmadæla í ${af} ár`})</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)+(q.fc?' að jafnaði':'')}</td><td data-l="Kostnaður á kWst">${nf(q.kw)} kr.</td><td data-l="Hitar húsið">${nf(q.f*100)}%${q.wf!=null&&q.fc?`, þar af ${nf(q.wf*100)}% með viði`:''}${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
  const best=[...ID].sort((a,b)=>r[a].kw-r[b].kw);
- $('econ').innerHTML=`<b>Með þessum forsendum</b> er lægstur kostnaður á kílóvattstund í leiðinni „${O[best[0]].n}“, um ${nf(r[best[0]].kw)} kr., miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn klárist árið ${v('W')} og minnki ${v('W')<2032?'jafnt og þétt þangað til':'síðustu fimm árin þar á undan'}`}. ${!r.K.fc?(v('W')>2060?'':'Þá er nægur viður allt tímabilið. '):`Viðurinn dugar þá fyrir um ${nf(r.K.wf*100)}% af hita ketilsins yfir tímabilið. Það sem vantar er hitað með gasi${af?' þar til rafmagn kemur og með rafmagnsofnum eftir það':''}, og það bætir um ${kr(r.K.fc)} við kostnað ketilsins. `} ${best[0]==='A'?`Með nýjum viðarkatli er hann um ${nf(r.K.kw)} kr. Varmadælan`:`Loft-í-vatn varmadæla kostar um ${nf(r.A.kw)} kr. á kílóvattstund`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri, miðað við að gasofninn haldi hlýju í um helmingi hússins.`;
+ $('econ').innerHTML=`<b>Með þessum forsendum</b> er lægstur kostnaður á kílóvattstund í leiðinni „${O[best[0]].n}“, um ${nf(r[best[0]].kw)} kr., miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn klárist árið ${v('W')} og minnki ${v('W')<2032?'jafnt og þétt þangað til':'síðustu fimm árin þar á undan'}`}. ${!r.K.fc?(v('W')>2060?'':'Þá er nægur viður allt tímabilið. '):`Viðurinn dugir þá fyrir um ${nf(r.K.wf*100)}% af hita ketilsins yfir tímabilið. Það sem vantar er hitað með gasi${af?' þar til rafmagn kemur og með rafmagnsofnum eftir það':''}, og það bætir um ${kr(r.K.fc)} við kostnað ketilsins. `} ${best[0]==='A'?`Með nýjum viðarkatli er hann um ${nf(r.K.kw)} kr. Varmadælan`:`Loft-í-vatn varmadæla kostar um ${nf(r.A.kw)} kr. á kílóvattstund`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri, miðað við að gasofninn haldi hlýju í um helmingi hússins.`;
  $('wK').textContent=nf(c.tn(1),1);$('wM').textContent=nf(c.tn(.35),1);lines()}
 
 /* ---- hermun ---- */
