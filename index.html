@@ -53,6 +53,12 @@ ol.steps i{font-size:16px;line-height:30px;font-style:normal;width:30px;height:3
 /* myndir */
 img{display:block;width:100%;height:auto;border-radius:8px;object-fit:cover}
 .hl{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+header{padding-top:0}header>fieldset{margin-inline:auto}header>.hero{max-width:none;margin:0 calc(-1*max(5vw,16px));position:relative;isolation:isolate}
+.hero img{position:absolute;inset:0;height:100%;border-radius:0;object-position:50% 78%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--deep),transparent 16%),linear-gradient(90deg,transparent 22%,rgb(38 43 22/.84) 54%)}
+.hero .in{max-width:1240px;margin:auto;min-height:clamp(560px,46vw,720px);display:flex;align-items:center;justify-content:flex-end;padding-block:56px}.hero .in>div{width:54%}
+@media(max-width:1378px){.hero .in{margin-inline:max(5vw,16px)}}
+@media(max-width:860px){.hero .in{padding:36px 0 300px;min-height:0}.hero .in>div{width:100%}.hero img{object-position:12% 100%}.hero:after{background:linear-gradient(0deg,var(--deep),transparent 12%),linear-gradient(180deg,rgb(38 43 22/.86) calc(100% - 330px),transparent calc(100% - 200px))}}
 .sl{aspect-ratio:1;object-position:50% 100%}@media(min-width:1100px){.vd{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr)}.sl{aspect-ratio:3/4}}
 h1{text-wrap:balance}.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}.ph img{aspect-ratio:4/3}
 /* tölur */
@@ -72,14 +78,12 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </style></head><body>
 
 <header class="deep">
-<div class="hl"><div>
+<div class="hero"><img src="myndir/gardur.jpg" width="1024" height="768" alt="Rekaviðardrumbur á grasflöt við trégirðingu, klettabelti og blár himinn að baki"><div class="in"><div>
 <h1>Hvernig hitum við Nýja Húsið?</h1>
 <p><span>Ketillinn gaf sig og ekkert rafmagn er í Ófeigsfirði. Hér getur þú skoðað fimm leiðir, breytt forsendum og myndað þér skoðun. Taktu svo þátt í umræðunni og stuðlaðu þannig að góðri og sameiginlegri ákvörðun.</span></p>
 <p><b>Síðan er byggð á útreikningum frá Torfa Guðmundssyni.</b></p>
 <nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
-</div>
-<img src="myndir/gardur.jpg" width="1024" height="768" alt="Rekaviðardrumbur á grasflöt við trégirðingu, klettabelti og blár himinn að baki">
-</div>
+</div></div></div>
 <fieldset style="margin-top:22px;margin-bottom:0"><legend>Veldu leið</legend><div class="pick" id="opts"></div></fieldset>
 <div class="scene" id="scene" data-o="A">
 <div>
