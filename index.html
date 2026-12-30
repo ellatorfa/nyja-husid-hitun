@@ -161,7 +161,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <p class="s dim">Dökkt: stofnkostnaður eftir styrk. Ljóst: rekstur, gas, akstur eftir gasi, endurnýjun og hiti í stað viðar sem vantar, og varmadæla þegar rafmagn kemur ef beðið er.</p>
 <div id="cT"></div>
 <h3 style="margin-top:26px">Hvað kostar hver kílóvattstund?</h3>
-<p>Hver punktur á línunum svarar spurningunni: <b>Hvað kostar kílóvattstundin að jafnaði á <span id="oN">15</span> árum ef rafmagn kemur þetta ár?</b></p>
+<p>Hver punktur á línunum svarar spurningunni: <b>Hvað kostar kílóvattstundin að jafnaði á tímabilinu ef rafmagn kemur þetta ár?</b></p>
 <p class="s dim">Línurnar sýna ekki verðhækkun milli ára. „Bíða“ hækkar til hægri af því að þá er hitað lengur með gasi. Lægra er betra. Húsið þarf um 70 kWst á dag. Strikalína: verð á rafmagni þegar það kemur.</p>
 <div class="chart" id="cR"></div>
 
@@ -334,7 +334,7 @@ function lines(){const box=$('cR'),w=box.clientWidth||600,H=342,L=38,R=104,T=16,
  for(let q=lo;q<=hi;q+=stp)s+=`<path d="M${L} ${Y(q)}H${w-R}" stroke="var(--line)" stroke-width="${1}"/><text x="${L-6}" y="${Y(q)+4}" text-anchor="end">${nf(q)}</text>`;
  s+=`<path d="M${L} ${Y(v('P'))}H${w-R}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
  for(const g of w<480?[4,10,21]:[4,8,13,21])s+=`<text x="${X(g)}" y="${H-30}" text-anchor="middle">${gl(g)}</text>`;
- s+=`<text x="${(L+w-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">Ef rafmagn kemur árið …</text>`;$('oN').textContent=$('n25').checked?25:$('n20').checked?20:15;
+ s+=`<text x="${(L+w-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">Ef rafmagn kemur árið …</text>`;
  s+=`<path d="M${X(G)} ${T}V${H-B}" stroke="var(--red)" stroke-width="2"/>`;
  const lab=KS.map(k=>({k,y:Y(all[20][k].kw)})).sort((a,b)=>a.y-b.y);lab.forEach((l,i)=>{if(i)l.y=Math.max(l.y,lab[i-1].y+17)});const ov=lab[lab.length-1].y-(H-B);if(ov>0)lab.forEach(l=>l.y-=ov);for(let i=lab.length-2;i>=0;i--)lab[i].y=Math.min(lab[i].y,lab[i+1].y-17);
  for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].kw).toFixed(1)).join('L')}"/><circle cx="${X(G)}" cy="${Y(all[G-1][k].kw)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`;
