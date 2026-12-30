@@ -58,7 +58,7 @@ h1{text-wrap:balance}.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1f
 /* tölur */
 .big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em}
 .figs{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:22px}.figs>div{flex:1 1 150px}.figs .big{font-size:clamp(32px,4vw,46px)}
-.hb{margin:0 0 16px}.gv{margin-bottom:9px}.gv .bar{height:10px;margin-top:2px}.hb>div:first-child{display:flex;justify-content:space-between;gap:12px}.hb b{white-space:nowrap;flex:none}.bar{display:flex;gap:2px;height:22px;margin-top:4px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
+.hb{margin:0 0 16px}.hb>div:first-child{display:flex;justify-content:space-between;gap:12px}.hb b{white-space:nowrap;flex:none}.bar{display:flex;gap:2px;height:22px;margin-top:4px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
 .days{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin:6px 0 8px}.days i{aspect-ratio:1;border-radius:2px;background:var(--sun)}.days i.x{background:var(--red)}
 .chart{position:relative;margin-bottom:8px}.chart svg{width:100%;display:block;overflow:visible}.chart text{fill:var(--dim);font-size:13px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;white-space:pre-line;display:none;z-index:3;width:max-content;max-width:230px}
@@ -76,7 +76,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <h1>Hvernig hitum við Nýja Húsið?</h1>
 <p><span>Ketillinn gaf sig og ekkert rafmagn er í Ófeigsfirði. Hér má skoða fimm leiðir, breyta forsendum og mynda sér skoðun áður en við tölum saman.</span></p>
 <p><b>Síðan er byggð á útreikningum frá Torfa Guðmundssyni.</b></p>
-<nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#gas">Gas</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
+<nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
 </div>
 <img src="myndir/gardur.jpg" width="1024" height="768" alt="Rekaviðardrumbur á grasflöt við trégirðingu, klettabelti og blár himinn að baki">
 </div>
@@ -188,16 +188,6 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <p>Varmadælu mætti setja í gang úr síma um viku fyrir komu, ef húsið er nettengt. Ketil og kamínu þarf einhver að kynda á staðnum.</p></div></div>
 </section>
 
-<section class="soft" id="gas">
-<div class="two"><div><h2>Ef beðið er: hve mikið gas sækir hver ábúandi?</h2>
-<p>Gasið fæst í versluninni á Norðurfirði, 30 mínútna akstur hvora leið. Ábúendur skiptast á vikulega, svo hver og einn þarf að sækja kúta fyrir sína viku.</p>
-<div class="figs"><div><div class="big" id="gK"></div><span class="s">kg af gasi á viku að jafnaði</span></div><div><div class="big" id="gN"></div><span class="s">tíu kílóa kútar á viku</span></div><div><div class="big">1 klst.</div><span class="s">akstur fram og til baka</span></div></div>
-<p id="gT"></p>
-<p class="s dim">Miðað við að gas hiti <span id="gY"></span> af húsinu og allt vatn. Því má breyta í <a href="#hagkvaemni">samanburðinum</a>.</p></div>
-<div><h3>Áætlun fyrir hverja viku</h3><div id="gV"></div>
-<p class="s dim">Vikurnar fylgja meðalhita síðustu 25 sumra. Kútafjöldinn er það sem þarf að sækja svo gasið klárist ekki, og afgangur nýtist næsta ábúanda. Ekki er reiknað með aukagasi til að ná kuldanum úr húsinu fyrstu dagana, svo fyrsti ábúandinn ætti að taka einn kút til viðbótar.</p></div></div>
-</section>
-
 <section>
 <div class="two"><div><h2>Loftið er einangrað. Hvar lekur hitinn enn?</h2>
 <p>100 mm einangrun er komin á loftið. Hún lækkaði varmatapið úr 6,0 í 3,8 kW við 4,5°C úti og 20°C inni, og allir útreikningar hér miða við hana.</p>
@@ -293,7 +283,7 @@ M:{n:'Kamína í eldhúsið',s:'Kamína',h:[.12,.25,1,.1],hl:'eldhúsið',f:.35,
  p:['Ódýr og einföld','Eldur og stemning í miðju hússins','Góð varaleið með annarri lausn, því hún þarf ekkert rafmagn'],c:['Önnur herbergi verða köld, því húsið er hólfað og langt','Tekur pláss í litlu eldhúsi','Háð því að reki dugi']},
 W:{n:'Bíða og hita með gasi',s:'Bíða',h:[.85,.25,.1,.1],hl:'herbergið þar sem gasofninn stendur',f:0,m:[[414,352],[655,424],[80,190],[822,366]],
  st:['Færanlegur gasofn|Hitar herbergið sem þið eruð í. Hægt er að færa hann á milli herbergja, en hann hitar ekki allt húsið í einu.|4,2 kW, um 28.900 kr. Brennir 0,12 til 0,31 kg af gasi á klukkustund.','Gashitari fyrir vatn|Gefur heitt vatn í sturtu og uppvask.|Gegnumstreymishitari, 11 l/mín, um 125.000 kr. Reiknað með 9 kWst varma á dag og 85% nýtni. Þarf reykrör út.','Lína frá virkjun|Óvíst er hvenær hún kemur, eða hvort hún kemur.|Þarf virkjun, dreifikerfi og heimtaug að húsinu.','Varmadæla þegar rafmagn kemur|Sama dæla og í fyrstu leið en án sólarsella og rafhlaða. Þá hitnar allt húsið.|Rafmagnsofnar eru einfaldari en nota um 3,5 sinnum meira rafmagn.'],
- p:['Lítil útgjöld í byrjun','Hlýja og heitt vatn strax','Ekkert sólarkerfi sem missir verðgildi ef rafmagn kemur'],c:['Gas er dýrt til lengdar, um 58 kr. á kWst, og kútana þarf að flytja í fjörðinn','Gasofn hitar eitt rými í einu og bætir raka í húsið','Ofninn brennir gasi inni, svo það þarf <a href="https://almannavarnir.is/frettir/leidbeiningar-til-ibua-sudurnesja-um-gashitun-husa">loftskipti, gasskynjara og eftirlit</a>','Biðinni gæti aldrei lokið']}};
+ p:['Lítil útgjöld í byrjun','Hlýja og heitt vatn strax','Ekkert sólarkerfi sem missir verðgildi ef rafmagn kemur'],c:['Sækja þarf 2 til 3 gaskúta á viku á Norðurfjörð, 30 mínútna akstur hvora leið','Gas er dýrt til lengdar, um 58 kr. á kWst','Gasofn hitar eitt rými í einu og bætir raka í húsið','Ofninn brennir gasi inni, svo það þarf <a href="https://almannavarnir.is/frettir/leidbeiningar-til-ibua-sudurnesja-um-gashitun-husa">loftskipti, gasskynjara og eftirlit</a>','Biðinni gæti aldrei lokið']}};
 const ID=Object.keys(O),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 $('opts').innerHTML=ID.map((k,i)=>`<label><input type="radio" name="op" id="op${k}"${i?'':' checked'}><span>${O[k].s}</span></label>`).join('');
 const mix=t=>{const a=[158,190,204],b=[255,205,140];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`};
@@ -353,19 +343,6 @@ function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
  $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að ${v('W')>2060?'rekinn dugi alltaf':`rekinn minnki jafnt og þétt og klárist árið ${v('W')}`}. ${v('W')>2060?'':`Viðarketill hitar þá að jafnaði ${nf(r.K.f*100)}% af húsinu yfir tímabilið og minna með hverju ári. `} ${best[0]==='A'?`Nýr viðarketill skilar ${nf(r.K.roi)} kr. Varmadælan`:`Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.`}${th>.9?(best[0]==='A'?'':' en')+' er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kosta gastækin um ${kr(r.W.ga)} á ári í gas${r.W.akst?', viðhald og akstur':' og viðhald'}. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri.`;$('oY').textContent=v('Y')+'% af húsinu';
  $('wK').textContent=nf(c.tn(1),1);$('wM').textContent=nf(c.tn(.35),1);lines()}
 
-/* ---- gas á viku ---- */
-const MAN=['júní','júlí','ágúst','september','október'],ML=[30,31,31,30,31];
-const dm=i=>{let m=0;while(i>=ML[m]&&m<4)i-=ML[m++];return[i+1,MAN[m]]};
-let vh25=null; // varmatap hverrar viku yfir 25 sumur, vika 0 hefst 1. júní
-function gasvika(){const D=v('D'),n=Math.ceil(D/7),gf=v('Y')/100,hus=60.4*(v('inn')-1.2)/18.8*gf/12.87,vatn=9/.85/12.87;
- if(gogn&&!vh25)vh25=[...Array(15)].map((_,w)=>{let t=0,k=0;for(const a of Object.values(gogn.ar))for(let i=(31+w*7)*24;i<(38+w*7)*24;i++)if(a.t10[i]!=null){t+=a.t10[i]/10;k++}return k?t/k:null});
- const p={einangrun:true,innihiti:v('inn')},dg=w=>w<n-1?7:D-7*(n-1),raw=[...Array(n)].map((_,w)=>vh25&&vh25[Math.min(w,14)]!=null?lik.varmatap(vh25[Math.min(w,14)],p):1),
- mean=raw.reduce((a,q,w)=>a+q*dg(w),0)/D,kg=raw.map((q,w)=>(hus*q/mean+vatn)*dg(w)),mx=Math.max(...kg);
- let cum=0,sott=0;const ku=kg.map(q=>{cum+=q;const c=Math.ceil(cum/10-1e-9)-sott;sott+=c;return c}),lo=Math.min(...ku),hi=Math.max(...ku);
- $('gK').textContent=nf(cum/D*7);$('gN').textContent=nf(cum/D*.7,1);$('gY').textContent=v('Y')+'%';
- $('gT').innerHTML=`<b>Hver ábúandi sækir ${lo===hi?lo:lo+' til '+hi} ${hi===1?'kút':'kúta'}.</b> Fullur kútur vegur um 15 kg, svo mest eru það um ${hi*15} kg í bílinn. Gasið kostar um ${kr(cum/D*7*749.5)} á viku. Sé farin sérferð bætast við um 6.000 kr. í akstur, en hún sparast ef gasið er sótt á leiðinni í húsið.`;
- $('gV').innerHTML=kg.map((q,w)=>{const[a,m]=dm(w*7),[b,k]=dm(w*7+dg(w)-1);return`<div class="hb gv"><div><span>${a}.${m===k?'':' '+m}–${b}. ${k}</span><b>${nf(q)} kg, ${ku[w]===0?'enginn kútur':ku[w]+(ku[w]===1?' kútur':' kútar')}</b></div><div class="bar"><i style="width:${q/mx*100}%;background:var(--W)"></i></div></div>`}).join('')}
-
 /* ---- hermun ---- */
 function warm(a){const c1=x=>Math.min(x,30),mx=Math.max(...a.map(q=>c1(q[2])));$('up').innerHTML=a.map(([n,m,h,c])=>`<div class="hb"><div><span>${n}</span><b>${m>30?'yfir 30':nf(m,1)+'–'+(h>30?'30+':nf(h,1))} dagar</b></div><div class="bar"><i style="width:${c1(m)/mx*100}%;background:var(--${c})"></i><i style="width:${(c1(h)-c1(m))/mx*100}%;background:color-mix(in srgb,var(--${c}) 40%,var(--bg))"></i></div></div>`).join('')}
 let lik=null,gogn=null;
@@ -394,13 +371,13 @@ function prio(){const w=C.map((_,i)=>v('w'+i)),t=w.reduce((a,b)=>a+b,0);w.forEac
  $('rk').innerHTML=rank.map(({k,s})=>`<div class="hb"><div><span>${O[k].n}</span><b>${nf(s)}%</b></div><div class="bar"><i style="width:${s}%;background:var(--${k})"></i></div></div>`).join('')}
 
 
-let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ();gasvika()})};
+let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ()})};
 document.addEventListener('input',e=>{const i=e.target.id;if(/^(op|lv)/.test(i))scene();else if(/^gr/.test(i))plan();else if(/^w\d/.test(i))prio();else later()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-p],button[data-g]');if(!b)return;const set=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))};if(b.dataset.g)set('G',b.dataset.g);else{const[a,c]=b.dataset.p.split(',');set('sel',a);set('raf',c)}});
 $('tap').innerHTML=[['Loftskipti',34],['Gólf',21],['Veggir',20],['Loft',11],['Gluggar',11],['Hurðir og samskeyti',4]].map(([n,q],i)=>`<div class="hb"><div><span>${n}</span><b>${q}%</b></div><div class="bar"><i style="width:${q/34*100}%;background:var(--${i?'A':'red'})"></i></div></div>`).join('');
-warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();gasvika();
+warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();
 let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;later()}});ro.observe(document.body);
-(async()=>{try{lik=await import('./likan.js');const r=await fetch('vedurgogn.json');if(!r.ok)throw 0;gogn=await r.json();sim();econ();gasvika()}catch{sleepMsg('Veðurgögnin náðust ekki, svo hermunin er óvirk. Prófaðu að endurhlaða síðuna.')}})();
+(async()=>{try{lik=await import('./likan.js');const r=await fetch('vedurgogn.json');if(!r.ok)throw 0;gogn=await r.json();sim();econ()}catch{sleepMsg('Veðurgögnin náðust ekki, svo hermunin er óvirk. Prófaðu að endurhlaða síðuna.')}})();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
