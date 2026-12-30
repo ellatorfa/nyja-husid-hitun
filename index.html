@@ -50,6 +50,11 @@ textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;color:var
 ol.steps{list-style:none;margin:0 0 16px;padding:0}ol.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:12px}
 ol.steps i{font-size:16px;line-height:30px;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#10292e;text-align:center;font-weight:700}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,3vw,40px);margin-top:26px}.pc ul{margin:0;padding-left:20px}.pc li{margin-bottom:6px}
+/* myndir */
+img{display:block;width:100%;height:auto;border-radius:8px;object-fit:cover}
+.hl{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.sl{aspect-ratio:1;object-position:50% 100%}@media(min-width:1100px){.vd{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr)}.sl{aspect-ratio:3/4}}
+h1{text-wrap:balance}.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}.ph img{aspect-ratio:4/3}
 /* tölur */
 .big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em}
 .figs{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:22px}.figs>div{flex:1 1 150px}.figs .big{font-size:clamp(32px,4vw,46px)}
@@ -62,15 +67,19 @@ th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vert
 .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
 details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .dec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}.dec li{border-top:3px solid var(--sun);padding-top:14px}
-@media(max-width:860px){#grw{grid-template-columns:minmax(0,1fr)!important}.two,.scene{grid-template-columns:minmax(0,1fr)}.rm{display:none}.mk{transform-box:fill-box;transform-origin:center;transform:scale(1.55)}}
-@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(19,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700;justify-content:flex-start;align-items:center;gap:0}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--dim)}}
+@media(max-width:860px){#grw{grid-template-columns:minmax(0,1fr)!important}.two,.scene,.hl{grid-template-columns:minmax(0,1fr)}.hl img{aspect-ratio:16/9}.rm{display:none}.mk{transform-box:fill-box;transform-origin:center;transform:scale(1.55)}}
+@media(max-width:600px){.ph{grid-template-columns:1fr 1fr}.ph img:first-child{grid-column:1/-1}.pc{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(19,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700;justify-content:flex-start;align-items:center;gap:0}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--dim)}}
 </style></head><body>
 
 <header class="deep">
+<div class="hl"><div>
 <h1>Hvernig hitum við Nýja Húsið?</h1>
 <p><span>Ketillinn gaf sig og ekkert rafmagn er í Ófeigsfirði. Hér má skoða fimm leiðir, breyta forsendum og mynda sér skoðun áður en við tölum saman.</span></p>
 <p><b>Síðan er byggð á útreikningum frá Torfa Guðmundssyni.</b></p>
 <nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
+</div>
+<img src="myndir/gardur.jpg" width="1024" height="768" alt="Rekaviðardrumbur á grasflöt við trégirðingu, klettabelti og blár himinn að baki">
+</div>
 <fieldset style="margin-top:22px;margin-bottom:0"><legend>Veldu leið</legend><div class="pick" id="opts"></div></fieldset>
 <div class="scene" id="scene" data-o="A">
 <div>
@@ -212,19 +221,21 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section id="vidur">
-<div class="two"><div><h2>Viðarleiðin stendur og fellur með rekanum</h2>
+<div class="two vd"><div><h2>Viðarleiðin stendur og fellur með rekanum</h2>
 <p>Gögnin benda til að nýr rekaviður hafi minnkað mikið, og ekkert bendir til að hann aukist aftur. Gamli viðurinn er þó enn í fjörunni og nýtist í eldinn þótt hann henti ekki til smíða. Of langt og dýrt er að kaupa við að sunnan, svo rekinn þarf að duga.</p>
 <div class="figs"><div><div class="big" id="wK"></div><span class="s">tonn af þurrum viði á sumri í ketil</span></div><div><div class="big" id="wM"></div><span class="s">tonn í kamínu sem hitar aðallega eldhúsið</span></div></div>
 <p class="s dim">Mat út frá orkuþörf hússins. Hvað fór mikið í gamla ketilinn? Það veit einhver í ættinni.</p></div>
 <div><h3>Mælt</h3><p>Bestu gögnin sem fundust eru frá Langanesi. Af 289 sýnum þaðan eru 80% með árhringi frá 1922–1976. Fjórtán tré hættu að vaxa á níunda áratugnum og aðeins þrjú eru yngri (<a href="https://eos.org/articles/melting-sea-ice-may-mean-the-end-of-driftwood-in-iceland">Eos 2022</a>). Aldur trjáa sýnir uppruna en mælir ekki magn á ári, og engar mælingar fundust úr Ófeigsfirði.</p>
 <h3>Sagt</h3><p>Í Ófeigsfirði „dró verulega úr því uppúr aldamótum“ (<a href="https://ofeigsfjordur.is/rekavidur/">ofeigsfjordur.is</a>). Minna timbur tapast nú í Síberíu og hafísinn sem ber það hopar.</p>
 <h3>Spáð</h3><p>Reki til Íslands gæti hætt alveg um 2060. Það er spá úr loftslagslíkönum, ekki mæling (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0921818122001011">ágrip rannsóknar</a>).</p>
-<h3>Reynslan</h3><p>Rekaviður hefur hitað hús á Ströndum kynslóð fram af kynslóð.</p></div></div>
+<h3>Reynslan</h3><p>Rekaviður hefur hitað hús á Ströndum kynslóð fram af kynslóð.</p></div>
+<img src="myndir/solarlag.jpg" width="768" height="1024" alt="Skuggamynd af manneskju með langan rekaviðarstaf í fjöru við sólarlag, fuglar á flugi" loading="lazy" class="sl"></div>
 </section>
 
 <section class="soft" id="aherslur">
-<h2>Hvað skiptir þig mestu?</h2>
-<p><span>Peningar ráða ekki öllu. Stilltu hve miklu hvert atriði skiptir og sjáðu hvaða leið passar best við þínar áherslur. Sendu svo svarið í hópinn.</span></p>
+<div class="hl"><div><h2>Hvað skiptir þig mestu?</h2>
+<p><span>Peningar ráða ekki öllu. Stilltu hve miklu hvert atriði skiptir og sjáðu hvaða leið passar best við þínar áherslur. Sendu svo svarið í hópinn.</span></p></div>
+<img src="myndir/tjorn.jpg" width="1024" height="768" alt="Skuggar tveggja við tjörn í kvöldsól, klettar í baksýn" loading="lazy" style="aspect-ratio:16/9;object-position:50% 70%"></div>
 <div class="two" style="margin-top:24px"><div id="pr"></div><div>
 <h3>Svona passar hver leið við þínar áherslur</h3><div id="rk"></div>
 <label for="note" style="font-weight:700">Hvað vantar í umræðuna?</label><textarea id="note" rows="3" placeholder="Til dæmis: hver á að sækja viðinn eftir tíu ár?"></textarea>
@@ -242,6 +253,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <li><h3>Hvað má kólna marga daga?</h3>Fleiri sellur, varakamína eða sætta sig við nokkra kalda daga á sumri?</li>
 <li><h3>Viljum við nota húsið lengur á árinu?</h3>Fleiri dagar gera dýrara kerfi hagkvæmara á hvern dag.</li>
 </ol>
+<div class="ph"><img src="myndir/foss.jpg" width="1024" height="768" alt="Breiður foss og á í kvöldbirtu" loading="lazy"><img src="myndir/melasol.jpg" width="1024" height="768" alt="Tvö gul blóm á mel" loading="lazy"><img src="myndir/blom.jpg" width="768" height="576" alt="Hvít blómaþúfa á mel" loading="lazy"></div>
 </section>
 
 <footer class="deep">
