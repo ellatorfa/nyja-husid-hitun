@@ -53,14 +53,20 @@ ol.steps i{font-size:16px;line-height:30px;font-style:normal;width:30px;height:3
 /* myndir */
 img{display:block;width:100%;height:auto;border-radius:8px;object-fit:cover}
 .hl{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
-header{padding-top:0}header>fieldset{margin-inline:auto}header>.hero{max-width:none;margin:0 calc(-1*max(5vw,16px));position:relative;isolation:isolate}
+header{padding-top:0}header>fieldset{margin-inline:auto}section:has(>.band),footer{padding-top:0}header>.hero,section>.hero,footer>.hero{max-width:none;margin:0 calc(-1*max(5vw,16px));position:relative;isolation:isolate}
 .hero img{position:absolute;inset:0;height:100%;border-radius:0;object-position:50% 78%;z-index:-2}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--deep),transparent 16%),linear-gradient(90deg,transparent 22%,rgb(38 43 22/.84) 54%)}
 .hero .in{max-width:1240px;margin:auto;min-height:clamp(560px,46vw,720px);display:flex;align-items:center;justify-content:flex-end;padding-block:56px}.hero .in>div{width:54%}
 @media(max-width:1378px){.hero .in{margin-inline:max(5vw,16px)}}
 @media(max-width:860px){.hero .in{padding:36px 0 300px;min-height:0}.hero .in>div{width:100%}.hero img{object-position:12% 100%}.hero:after{background:linear-gradient(0deg,var(--deep),transparent 12%),linear-gradient(180deg,rgb(38 43 22/.86) calc(100% - 330px),transparent calc(100% - 200px))}}
-.sl{aspect-ratio:1;object-position:50% 100%}@media(min-width:1100px){.vd{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr)}.sl{aspect-ratio:3/4}}
-h1{text-wrap:balance}.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}.ph img{aspect-ratio:4/3}
+.band{color:#faf5e6;--dim:#d0ccb0;margin-bottom:clamp(28px,4vw,52px)!important}.band p{margin-bottom:0}
+.band img{object-position:var(--p)}.band .in{min-height:clamp(340px,33vw,480px);padding-block:44px}.band .in>div{width:46%}
+.band:after{background:linear-gradient(90deg,transparent 26%,rgb(38 43 22/.86) 56%)}
+.band.l .in{justify-content:flex-start}.band.l .in>div{width:42%}.band.l:after{background:linear-gradient(270deg,transparent 30%,rgb(38 43 22/.86) 58%)}
+footer .band:after{background:linear-gradient(0deg,var(--deep),transparent 20%),linear-gradient(90deg,transparent 40%,rgb(38 43 22/.86) 66%)}
+@media(min-width:560px) and (max-width:860px){#vidur .band{--y:78%!important}}
+@media(max-width:860px){.band{background:var(--deep)}.band .in{padding:36px 0 236px;min-height:0}.band .in>div,.band.l .in>div{width:100%}.band img{inset:auto 0 0;height:260px;object-position:var(--x) var(--y,50%)}.band:after,.band.l:after,footer .band:after{inset:auto 0 0;height:261px;background:linear-gradient(180deg,var(--deep),transparent 32%)}}
+h1{text-wrap:balance}
 /* tölur */
 .big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em}
 .figs{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:22px}.figs>div{flex:1 1 150px}.figs .big{font-size:clamp(32px,4vw,46px)}
@@ -74,7 +80,7 @@ th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vert
 details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .dec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}.dec li{border-top:3px solid var(--sun);padding-top:14px}
 @media(max-width:860px){#grw{grid-template-columns:minmax(0,1fr)!important}.two,.scene,.hl{grid-template-columns:minmax(0,1fr)}.hl img{aspect-ratio:16/9}.rm{display:none}.mk{transform-box:fill-box;transform-origin:center;transform:scale(1.55)}}
-@media(max-width:600px){.ph{grid-template-columns:1fr 1fr}.ph img:first-child{grid-column:1/-1}.pc{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(19,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700;justify-content:flex-start;align-items:center;gap:0}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--dim)}}
+@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(19,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700;justify-content:flex-start;align-items:center;gap:0}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--dim)}}
 </style></head><body>
 
 <header class="deep">
@@ -201,8 +207,8 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section class="soft" id="sol">
-<h2>Dugar sólin í Ófeigsfirði?</h2>
-<p><span>Varmadæla þarf rafmagn, líka á nóttunni og þegar þungbúið er. Líkanið keyrir húsið klukkustund fyrir klukkustund í gegnum veðrið 25 síðustu sumur, frá 1. júní til 15. ágúst. Prófaðu að bæta við sellum fyrst og rafhlöðum svo.</span></p>
+<div class="hero band l" style="--p:50% 34%;--x:66%"><img src="myndir/melasol.jpg" width="1024" height="768" alt="Tvö gul blóm á mel" loading="lazy"><div class="in"><div><h2>Dugar sólin í Ófeigsfirði?</h2>
+<p><span>Varmadæla þarf rafmagn, líka á nóttunni og þegar þungbúið er. Líkanið keyrir húsið klukkustund fyrir klukkustund í gegnum veðrið 25 síðustu sumur, frá 1. júní til 15. ágúst. Prófaðu að bæta við sellum fyrst og rafhlöðum svo.</span></p></div></div></div>
 <div class="two" style="margin-top:24px"><div>
 <fieldset><legend>Byrja á</legend><div class="pick"><button type="button" data-p="20,2">Kostnaðaráætlun: 20 sellur, 2 rafhlöður</button><button type="button" data-p="20,6">Orkuútreikningur: 20 og 6</button><button type="button" data-p="30,2">Fleiri sellur: 30 og 2</button></div></fieldset>
 <label class="rng">Sólarsellur <b id="oSel"></b><input type="range" id="sel" min="10" max="40" value="30"></label>
@@ -226,21 +232,21 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section id="vidur">
-<div class="two vd"><div><h2>Viðarleiðin stendur og fellur með rekanum</h2>
-<p>Gögnin benda til að nýr rekaviður hafi minnkað mikið, og ekkert bendir til að hann aukist aftur. Gamli viðurinn er þó enn í fjörunni og nýtist í eldinn þótt hann henti ekki til smíða. Of langt og dýrt er að kaupa við að sunnan, svo rekinn þarf að duga.</p>
+<div class="hero band l" style="--p:50% 73%;--x:55%;--y:98%"><img src="myndir/solarlag.jpg" width="768" height="1024" alt="Skuggamynd af manneskju með langan rekaviðarstaf í fjöru við sólarlag, fuglar á flugi" loading="lazy"><div class="in"><div><h2>Viðarleiðin stendur og fellur með rekanum</h2>
+<p>Gögnin benda til að nýr rekaviður hafi minnkað mikið, og ekkert bendir til að hann aukist aftur. Gamli viðurinn er þó enn í fjörunni og nýtist í eldinn þótt hann henti ekki til smíða. Of langt og dýrt er að kaupa við að sunnan, svo rekinn þarf að duga.</p></div></div></div>
+<div class="two"><div>
 <div class="figs"><div><div class="big" id="wK"></div><span class="s">tonn af þurrum viði á sumri í ketil</span></div><div><div class="big" id="wM"></div><span class="s">tonn í kamínu sem hitar aðallega eldhúsið</span></div></div>
 <p class="s dim">Mat út frá orkuþörf hússins. Hvað fór mikið í gamla ketilinn? Það veit einhver í ættinni.</p></div>
 <div><h3>Mælt</h3><p>Bestu gögnin sem fundust eru frá Langanesi. Af 289 sýnum þaðan eru 80% með árhringi frá 1922–1976. Fjórtán tré hættu að vaxa á níunda áratugnum og aðeins þrjú eru yngri (<a href="https://eos.org/articles/melting-sea-ice-may-mean-the-end-of-driftwood-in-iceland">Eos 2022</a>). Aldur trjáa sýnir uppruna en mælir ekki magn á ári, og engar mælingar fundust úr Ófeigsfirði.</p>
 <h3>Sagt</h3><p>Í Ófeigsfirði „dró verulega úr því uppúr aldamótum“ (<a href="https://ofeigsfjordur.is/rekavidur/">ofeigsfjordur.is</a>). Minna timbur tapast nú í Síberíu og hafísinn sem ber það hopar.</p>
 <h3>Spáð</h3><p>Reki til Íslands gæti hætt alveg um 2060. Það er spá úr loftslagslíkönum, ekki mæling (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0921818122001011">ágrip rannsóknar</a>).</p>
 <h3>Reynslan</h3><p>Rekaviður hefur hitað hús á Ströndum kynslóð fram af kynslóð.</p></div>
-<img src="myndir/solarlag.jpg" width="768" height="1024" alt="Skuggamynd af manneskju með langan rekaviðarstaf í fjöru við sólarlag, fuglar á flugi" loading="lazy" class="sl"></div>
+</div>
 </section>
 
 <section class="soft" id="aherslur">
-<div class="hl"><div><h2>Hvað skiptir þig mestu?</h2>
-<p><span>Peningar ráða ekki öllu. Stilltu hve miklu hvert atriði skiptir og sjáðu hvaða leið passar best við þínar áherslur.</span></p></div>
-<img src="myndir/tjorn.jpg" width="1024" height="768" alt="Skuggar tveggja við tjörn í kvöldsól, klettar í baksýn" loading="lazy" style="aspect-ratio:16/9;object-position:50% 70%"></div>
+<div class="hero band" style="--p:50% 76%;--x:30%;--y:75%"><img src="myndir/tjorn.jpg" width="1024" height="768" alt="Skuggar tveggja við tjörn í kvöldsól, klettar í baksýn" loading="lazy"><div class="in"><div><h2>Hvað skiptir þig mestu?</h2>
+<p><span>Peningar ráða ekki öllu. Stilltu hve miklu hvert atriði skiptir og sjáðu hvaða leið passar best við þínar áherslur.</span></p></div></div></div>
 <div class="two" style="margin-top:24px"><div id="pr"></div><div>
 <h3>Svona passar hver leið við þínar áherslur</h3><div id="rk"></div>
 <h3>Taktu þátt í umræðunni</h3><p>Umræðan fer fram í Facebook-hópi Nýja hússins. Segðu þar hvaða leið þér líst best á og hvers vegna.</p>
@@ -250,17 +256,17 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 </section>
 
 <section>
-<h2>Það sem við þurfum að ákveða, í þessari röð</h2>
+<div class="hero band" style="--p:50% 42%;--x:25%"><img src="myndir/foss.jpg" width="1024" height="768" alt="Breiður foss og á í kvöldbirtu" loading="lazy"><div class="in"><div><h2>Það sem við þurfum að ákveða, í þessari röð</h2></div></div></div>
 <ol class="dec" style="margin-top:24px">
 <li><h3>Hve miklu veðjum við á rafmagnið?</h3>Kaupa sólarkerfi núna, velja ódýrari leið þangað til eða bíða með gasofn?</li>
 <li><h3>Hvað má kólna marga daga?</h3>Fleiri sellur, varakamína eða sætta sig við nokkra kalda daga á sumri?</li>
 <li><h3>Viljum við nota húsið lengur á árinu?</h3>Fleiri dagar gera dýrara kerfi hagkvæmara á hvern dag.</li>
 </ol>
-<div class="ph"><img src="myndir/foss.jpg" width="1024" height="768" alt="Breiður foss og á í kvöldbirtu" loading="lazy"><img src="myndir/melasol.jpg" width="1024" height="768" alt="Tvö gul blóm á mel" loading="lazy"><img src="myndir/blom.jpg" width="768" height="576" alt="Hvít blómaþúfa á mel" loading="lazy"></div>
+
 </section>
 
 <footer class="deep">
-<h2>Forsendur og heimildir</h2>
+<div class="hero band" style="--p:50% 32%;--x:45%"><img src="myndir/blom.jpg" width="768" height="576" alt="Hvít blómaþúfa á mel" loading="lazy"><div class="in"><div><h2>Forsendur og heimildir</h2></div></div></div>
 <details><summary>Hvernig er kostnaður á kílóvattstund reiknaður?</summary><p>Stofnkostnaður, rekstur (1% á ári), gas, akstur, endurnýjun og hiti í stað viðar sem vantar eru lögð saman yfir tímabilið. Af verði tækja telst aðeins sá hluti sem nýtist á tímabilinu. Ketill sem endist í 20 ár telst til dæmis að þremur fjórðu á 15 árum. Summunni er deilt með kílóvattstundunum sem leiðin gefur af hita og rafmagni. Hvorki er reiknað með vöxtum né verðbólgu.</p><p>Í líkaninu endast varmadæla, rafhlöður og gastæki í 15 ár, ketill og kamína í 20 ár (ketillinn er ekki endurnýjaður ef rekinn er þá búinn) og sólarsellur með öðrum rafbúnaði í 25 ár. Rafhlöður eru endurnýjaðar eftir 15 ár, en aðeins ef rafmagn er þá ókomið. Annars kaupa varmadælurnar allt rafmagn af netinu eftir það. Þegar beðið er bætast við gastæki og gas þar til rafmagn kemur, og svo varmadæla án sólarkerfis. Kostnaður við heimtaug og tengigjöld er óþekktur og ekki með.</p></details>
 <details><summary>Hvað er úr útreikningum Torfa og hverju var bætt við?</summary><p>Varmatap, orkuþörf, verð á varmadælu og rafkerfi og áætlun um ketil eru úr útreikningum Torfa. Við bættust hermun á sól og rafhlöðum eftir veðurgögnum, rekstrarkostnaður, gas, áætlað verð á kamínu, kostnaður á kílóvattstund og samanburður eftir því hvenær rafmagn kemur. Forsendurnar eru því ekki alveg þær sömu, og tölurnar geta verið aðrar en í skjalinu.</p></details>
 <details><summary>Gögn</summary><p>Varmatap, neysluvatn, tæki og verð eru úr skjali fjölskyldunnar um varmatap og valkosti. Hitatölur eru frá Litlu-Ávík 1996–2025. Sólargeislun er frá NASA POWER 2001–2025, stillt eftir <a href="https://www.vfi.is/media/utgafa/IJE_solarorka_2019.pdf">mælingu í Garðabæ</a>. <a href="https://bb.is/2026/05/hvalarvirkjun-seinkar-um-a-m-k-eitt-ar-vatnsdalsvirkjun-meira-knyjandi/">Frétt um seinkun Hvalárvirkjunar</a>.</p></details>
