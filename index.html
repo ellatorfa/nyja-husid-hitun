@@ -155,8 +155,8 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 <h2>Hvaða leið er hagkvæmust?</h2>
 <p><span>Svarið fer eftir því hvenær rafmagn kemur frá virkjun, hve lengi rekinn dugir og hve mikið húsið er notað. Breyttu forsendunum og sjáðu hvernig samanburðurinn breytist.</span></p>
 <div class="two" style="margin-top:24px"><div>
-<label class="rng">Rafmagn kemur <b id="oG"></b><input type="range" id="G" min="1" max="21" value="10"></label>
-<div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="21">Ekki á tímabilinu</button></div>
+<label class="rng">Rafmagn kemur <b id="oG"></b><input type="range" id="G" min="1" max="16" value="10"></label>
+<div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="99">Ekki á tímabilinu</button></div>
 <label class="rng">Verð á rafmagni þegar það kemur <b id="oP"></b><input type="range" id="P" min="5" max="40" value="20"></label>
 <fieldset><legend>Tímabil sem reiknað er yfir</legend><div class="pick"><label><input type="radio" name="N" id="n15" checked><span>15 ár</span></label><label><input type="radio" name="N" id="n20"><span>20 ár</span></label><label><input type="radio" name="N" id="n25"><span>25 ár</span></label></div></fieldset>
 <label class="rng">Rekinn er búinn <b id="oW"></b><input type="range" id="W" min="2030" max="2061" value="2060"></label>
@@ -315,7 +315,10 @@ function plan(){const i=['M','B','A'].findIndex(k=>$('gr'+k).checked),k='MBA'[i]
 let th=1; // hlutfall orkuþarfar sem sól og rafhlöður anna, úr hermuninni
 const v=i=>+$(i).value,F=.93;
 const raf=(s,b)=>2962284+(b-2)*402419*F+(s-20)*41524*F;
-function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),p=v('P'),g=Math.min(G>20?99:G,N),af=N-g;
+// sleðinn „Rafmagn kemur“ nær yfir tímabilið; síðasta stillingin er „ekki á tímabilinu“
+const ar=()=>$('n25').checked?25:$('n20').checked?20:15;let nF=15;
+function stilla(){const N=ar(),e=$('G'),G=+e.value;if(N!==nF){e.max=N+1;e.value=G>Math.min(N,nF)?N+1:G;nF=N}}
+function calc(G){const N=ar(),D=v('D'),p=v('P'),g=Math.min(G,N),af=N-g;
  const heat=D*(60.4*(v('inn')-1.2)/18.8+9),el=2*D,st=$('sty').checked?1.5e6:0,tn=f=>heat*f/3112.5,T=v('W')>2060?1e9:v('W')-2027,S=Math.max(0,T-5),I=n=>{const t=Math.max(0,Math.min(n,T)-S);return Math.min(n,S)+t-t*t/(2*(T-S))};
  // I(n): samanlögð viðarár fram að ári n, þegar rekinn dugir að fullu þar til 5 ár eru eftir og minnkar svo jafnt og þétt í 0 eftir T ár
  // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
@@ -339,27 +342,27 @@ function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),p=v
  return{r,N,g,af,heat,tn}}
 function tipOn(box,t){t.style.display='block';return(x,y,s)=>{t.textContent=s;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(-10,y-t.offsetHeight-12)+'px'}}
 function hover(box,at){const t=document.createElement('div');t.className='tip';box.append(t);const f=ev=>{const b=box.getBoundingClientRect(),a=at(ev.clientX-b.left);if(!a)return;tipOn(box,t)(...a)};const s=box.querySelector('svg');s.onpointermove=f;s.onpointerdown=f;s.onpointerleave=()=>t.style.display='none'}
-const gl=g=>g>20?'ekki á tímabilinu':`${2027+g}`;
-function lines(){const box=$('cR'),w=box.clientWidth||600,L=38,R=104,G=v('G'),W=v('W'),N=$('n25').checked?25:$('n20').checked?20:15,
+const gl=g=>`${2027+g}`;
+function lines(){const box=$('cR'),w=box.clientWidth||600,L=38,R=104,G=v('G'),W=v('W'),N=ar(),end=2027+N,
   // atburðir á tímabilinu: [ártal, texti, tegund]. Lóðrétt lína við hvern, og heitið í eigin línu fyrir ofan
-  ev=[...(G<21?[[2027+G,'Rafmagn kemur',1]]:[]),...(W<2048?[[W,'Rekinn er búinn']]:[]),...(N<20?[[2042,'Tímabilinu lýkur']]:G>15?[[2042,'Rafhlöður ónýtar']]:[]),...(N>20?[[2047,'Varmadæla, ketill og kamína ónýt']]:N>15?[[2047,'Tímabilinu lýkur']]:[])].sort((a,b)=>a[0]-b[0]),
-  far=W>2047&&W<2061,T=14+19*(ev.length+far),H=T+326,B=52,KS=ID,all=[...Array(20)].map((_,i)=>calc(i+1).r);
+  ev=[...(G<=N?[[2027+G,'Rafmagn kemur',1]]:[]),...(W<=end?[[W,'Rekinn er búinn']]:[]),...(N>15&&G>15?[[2042,'Rafhlöður ónýtar']]:[]),...(N>20?[[2047,'Varmadæla, ketill og kamína ónýt']]:[])].sort((a,b)=>a[0]-b[0]),
+  far=W>end&&W<2061,T=14+19*(ev.length+far),H=T+326,B=52,KS=ID,all=[...Array(N)].map((_,i)=>calc(i+1).r);
  const vals=all.flatMap(r=>KS.map(k=>r[k].kw)),lo=0,hi=Math.max(60,Math.ceil(Math.max(...vals)/20)*20),stp=hi>300?100:hi>120?40:20;
- const X=g=>L+(g-1)/19*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B);let s='';
+ const X=g=>L+(g-1)/(N-1)*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B);let s='';
  for(let q=lo;q<=hi;q+=stp)s+=`<path d="M${L} ${Y(q)}H${w-R}" stroke="var(--line)" stroke-width="${1}"/><text x="${L-6}" y="${Y(q)+4}" text-anchor="end">${nf(q)}</text>`;
  s+=`<path d="M${L} ${Y(v('P'))}H${w-R}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
- for(const g of w<480?[4,10,18]:[4,8,13,18])s+=`<text x="${X(g)}" y="${H-30}" text-anchor="middle">${gl(g)}</text>`;
+ for(const g of [3,8,13,18,23].filter(g=>g<=N))s+=`<text x="${X(g)}" y="${H-30}" text-anchor="middle">${gl(g)}</text>`;
  s+=`<text x="${(L+w-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">Ef rafmagn kemur árið …</text>`;
  ev.forEach(([y,,k],i)=>s+=`<path d="M${X(y-2027)} ${19*i+17}V${H-B}" stroke="var(--${k?'red':'ink'})" stroke-width="${k?2:1.5}"${k?'':' stroke-dasharray="2 4" opacity=".75"'}/>`);
- const lab=KS.map(k=>({k,y:Y(all[19][k].kw)})).sort((a,b)=>a.y-b.y);lab.forEach((l,i)=>{if(i)l.y=Math.max(l.y,lab[i-1].y+17)});const ov=lab[lab.length-1].y-(H-B);if(ov>0)lab.forEach(l=>l.y-=ov);for(let i=lab.length-2;i>=0;i--)lab[i].y=Math.min(lab[i].y,lab[i+1].y-17);
- for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].kw).toFixed(1)).join('L')}"/>`+(G>20?'':`<circle cx="${X(G)}" cy="${Y(all[G-1][k].kw)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`);
+ const lab=KS.map(k=>({k,y:Y(all[N-1][k].kw)})).sort((a,b)=>a.y-b.y);lab.forEach((l,i)=>{if(i)l.y=Math.max(l.y,lab[i-1].y+17)});const ov=lab[lab.length-1].y-(H-B);if(ov>0)lab.forEach(l=>l.y-=ov);for(let i=lab.length-2;i>=0;i--)lab[i].y=Math.min(lab[i].y,lab[i+1].y-17);
+ for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].kw).toFixed(1)).join('L')}"/>`+(G>N?'':`<circle cx="${X(G)}" cy="${Y(all[G-1][k].kw)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`);
  s+=lab.map(l=>`<path d="M${w-R+4} ${l.y}h9" stroke="var(--${l.k})" stroke-width="4"/><text x="${w-R+17}" y="${l.y+4}" style="fill:var(--ink)">${O[l.k].s}</text>`).join('');
  ev.forEach(([y,t,k],i)=>{const q=`${t} ${y}`;s+=`<text x="${Math.min(X(y-2027)-4,w-q.length*7)}" y="${19*i+12}" style="fill:var(--${k?'red':'ink'});paint-order:stroke;stroke:var(--soft);stroke-width:5px;font-weight:${k?700:500}">${q}</text>`});
  if(far)s+=`<text x="${w}" y="${19*ev.length+12}" text-anchor="end" style="fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:5px;font-weight:500">Rekinn er búinn ${W} →</text>`;
  box.innerHTML=`<svg height="${H}" role="img" aria-label="Kostnaður á kílóvattstund í fimm leiðum eftir því hvenær rafmagn kemur. Tölurnar eru í textanum og töflunni fyrir neðan.">${s}</svg>`;
- hover(box,x=>{const g=Math.max(1,Math.min(20,Math.round((x-L)/(w-L-R)*19)+1));return[X(g),70,`Rafmagn ${'kemur '+gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].kw)} kr.`).join('\n')]})}
-function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
- $('oG').textContent=G>20?'ekki á tímabilinu':`${2027+G}, eftir ${ara(G)}`;$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));
+ hover(box,x=>{const g=Math.max(1,Math.min(N,Math.round((x-L)/(w-L-R)*(N-1))+1));return[X(g),70,`Rafmagn kemur ${gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].kw)} kr.`).join('\n')]})}
+function econ(){stilla();const G=v('G'),c=calc(G),{r,N,g,af}=c;
+ $('oG').textContent=G>N?'ekki á tímabilinu':`${2027+G}, eftir ${ara(G)}`;$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')>2060?'aldrei':v('W');$('oD').textContent=dagar(v('D'));
  const mx=Math.max(...ID.map(k=>r[k].inv+r[k].run));
  $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(${g>=N?`gas öll ${N} árin`:`gas í ${g} ár, svo varmadæla í ${af} ár`})</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
  $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)+(q.fc?' að jafnaði':'')}</td><td data-l="Kostnaður á kWst">${nf(q.kw)} kr.</td><td data-l="Hitar húsið">${nf(q.f*100)}%${q.wf!=null&&q.fc?`, þar af ${nf(q.wf*100)}% með viði`:''}${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
@@ -396,7 +399,7 @@ function prio(){const w=C.map((_,i)=>v('w'+i)),t=w.reduce((a,b)=>a+b,0);w.forEac
 
 
 let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ()})};
-document.addEventListener('input',e=>{const i=e.target.id;if(/^(op|lv)/.test(i))scene();else if(/^gr/.test(i))plan();else if(/^w\d/.test(i))prio();else later()});
+document.addEventListener('input',e=>{const i=e.target.id;stilla();if(/^(op|lv)/.test(i))scene();else if(/^gr/.test(i))plan();else if(/^w\d/.test(i))prio();else later()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-p],button[data-g]');if(!b)return;const set=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))};if(b.dataset.g)set('G',b.dataset.g);else{const[a,c]=b.dataset.p.split(',');set('sel',a);set('raf',c)}});
 $('tap').innerHTML=[['Loftskipti',34],['Gólf',21],['Veggir',20],['Loft',11],['Gluggar',11],['Hurðir og samskeyti',4]].map(([n,q],i)=>`<div class="hb"><div><span>${n}</span><b>${q}%</b></div><div class="bar"><i style="width:${q/34*100}%;background:var(--${i?'A':'red'})"></i></div></div>`).join('');
 warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();
