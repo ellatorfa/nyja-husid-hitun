@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="is"><head><meta charset="utf-8">
+<title>Hitun Nýja Hússins</title>
+<meta name="description" content="Samanburður á leiðum til að hita Nýja Húsið.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f24);--ink:light-dark(#0d2b31,#eaf4f3);--dim:light-dark(#48636a,#a3bcbf);--line:light-dark(#cfdcdd,#25464d);--soft:light-dark(#eef4f3,#0d2d34);--deep:#0f3d46;--red:light-dark(#d13a20,#ff7a5f);--sun:#ffd04a;
+--A:light-dark(#2a78d6,#3987e5);--B:light-dark(#eb6834,#d95926);--K:light-dark(#1baf7a,#199e70);--M:light-dark(#eda100,#c98500);--W:light-dark(#71868b,#8ba3a7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin-block:0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;margin-block:0 12px;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}section>p,header>p{margin-inline:auto}section>p:not(.w),header>p{max-width:1240px}section>p>span,header>p>span{display:block;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.deep{background:var(--deep);color:#f2f8f7;--ink:#f2f8f7;--dim:#b4ced0;--line:#33626b;--soft:#164a54}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dim{color:var(--dim)}small,.s{font-size:14px;line-height:1.45}
+.guess{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border:1px dashed currentColor;border-radius:4px;color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:flex;align-items:center;min-height:44px;font-weight:500}
+/* stýringar */
+fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0;font-weight:700;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span,button{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:6px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.2;color:var(--ink);background:transparent}
+.pick input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deep .pick input:checked+span{background:var(--sun);color:#10292e;border-color:var(--sun)}
+.pick input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}
+button.go{background:var(--red);border-color:var(--red);color:light-dark(#fff,#2a0a03);font-weight:700}
+.rng{display:block;margin-bottom:14px}.rng b{float:right}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--red);display:block}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
+textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:12px}
+/* þverskurður */
+.scene{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.scene svg{width:100%;height:auto;display:block;border-radius:8px}
+.part{display:none}[data-o=A] .pA,[data-o=B] .pB,[data-o=K] .pK,[data-o=M] .pM,[data-o=W] .pW{display:inline}[data-o=W] .sid{opacity:.45}
+.room{transition:fill .5s}
+.flow{stroke-dasharray:10 9;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-19}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.room{transition:none}}
+ol.steps{list-style:none;margin:0 0 16px;padding:0}ol.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:12px}
+ol.steps i{font-size:16px;line-height:30px;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#10292e;text-align:center;font-weight:700}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,3vw,40px);margin-top:26px}.pc ul{margin:0;padding-left:20px}.pc li{margin-bottom:6px}
+/* tölur */
+.big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.figs{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:22px}.figs>div{flex:1 1 150px}.figs .big{font-size:clamp(32px,4vw,46px)}
+.hb{margin:0 0 16px}.hb>div:first-child{display:flex;justify-content:space-between;gap:12px}.hb b{white-space:nowrap;flex:none}.bar{display:flex;gap:2px;height:22px;margin-top:4px}.bar i{display:block;height:100%}.bar i:last-child{border-radius:0 4px 4px 0}
+.days{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin:6px 0 8px}.days i{aspect-ratio:1;border-radius:2px;background:var(--sun)}.days i.x{background:var(--red)}
+.chart{position:relative;margin-bottom:8px}.chart svg{width:100%;display:block;overflow:visible}.chart text{fill:var(--dim);font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;white-space:pre-line;display:none;z-index:3;width:max-content;max-width:230px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left;padding-left:0}
+.k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.dec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}.dec li{border-top:3px solid var(--sun);padding-top:14px}
+@media(max-width:860px){#grw{grid-template-columns:minmax(0,1fr)!important}.two,.scene{grid-template-columns:minmax(0,1fr)}.rm{display:none}.mk{transform-box:fill-box;transform-origin:center;transform:scale(1.55)}}
+@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(19,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700;justify-content:flex-start;align-items:center;gap:0}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--dim)}}
+</style></head><body>
+
+<header class="deep">
+<h1>Hvernig hitum við Nýja Húsið?</h1>
+<p><span>Ketillinn gaf sig og ekkert rafmagn er í Ófeigsfirði. Hér má skoða fimm leiðir, breyta forsendum og mynda sér skoðun áður en við tölum saman.</span></p>
+<nav aria-label="Kaflar"><a href="#hagkvaemni">Hagkvæmni</a><a href="#grunnmynd">Grunnmynd</a><a href="#sol">Sól og rafhlöður</a><a href="#vidur">Rekaviður</a><a href="#aherslur">Þínar áherslur</a></nav>
+<fieldset style="margin-top:22px;margin-bottom:0"><legend>Veldu leið</legend><div class="pick" id="opts"></div></fieldset>
+<div class="scene" id="scene" data-o="A">
+<div>
+<svg viewBox="0 0 900 560" role="img" aria-labelledby="svgt"><title id="svgt">Þverskurður af Nýja Húsinu sem sýnir valda leið</title>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ec9d8"/><stop offset="1" stop-color="#e2f1ee"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#3f8c9c"/><stop offset="1" stop-color="#1f6070"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h900v560H0z"/>
+<circle cx="118" cy="92" r="42" fill="#ffd04a"/>
+<path fill="#a9c4c9" d="M0 262C80 170 130 160 200 200c60-70 130-100 210-60 80-50 160-30 230 20 90-40 180 0 260 60v80H0z"/>
+<path fill="#7fa3aa" d="M0 300c90-80 170-70 250-30 120-70 260-60 360-10 110-40 210-20 290 20v60H0z"/>
+<path fill="#f4fafa" d="M196 202c60-70 134-102 214-62-34 6-52 30-90 26-34-2-70 34-124 36zM640 160c60-28 120-18 170 8-50-4-96 14-170-8z"/>
+<path fill="url(#sea)" d="M0 318h900v90H0z"/>
+<path fill="#6f8f5a" d="M0 386c150-34 300-26 450-20s320-14 450 6v188H0z"/>
+<path fill="#5a7848" d="M0 470c220-14 640-12 900 0v90H0z"/>
+<!-- hús -->
+<path fill="#4a653c" d="M296 470h462l34 14H270z"/>
+<path fill="#7e8b8c" d="M586 118h38v90h-38z"/><path fill="#66716f" d="M610 118h14v90h-14z"/>
+<path fill="#f3f1ea" d="M300 262h440v208H300z"/>
+<path fill="#b9301c" d="M276 266 380 164h286l98 102z"/><path fill="#d8452c" d="M276 266 380 164h286l12 13H392L302 266z"/>
+<path stroke="#94230f" stroke-width="2" d="M430 178l-34 86M480 178l-22 86M530 178v86M580 178l22 86M630 178l44 86" fill="none"/>
+<g id="rooms" stroke="#46585b" stroke-width="6"><path class="room" data-r="0" d="M306 272h128v192H306z"/><path class="room" data-r="1" d="M434 272h62v192h-62z"/><path class="room" data-r="2" d="M496 272h126v192H496z"/><path class="room" data-r="3" d="M622 272h112v192H622z"/></g>
+<g class="rm" fill="#24393d" font-size="18" font-weight="700" text-anchor="middle"><text x="370" y="300">Stofa</text><text x="465" y="300" font-size="15">Gangur</text><text x="559" y="300">Eldhús</text><text x="678" y="300" font-size="15">Kyndiklefi</text></g>
+<g fill="#fff" stroke="#46585b" stroke-width="3" class="part pA pK pB pM pW"><path d="M330 412h64v34h-64zM446 412h36v34h-36z"/><path d="M343 412v34M356 412v34M369 412v34M382 412v34M458 412v34M470 412v34"/></g>
+<g fill="#fff" stroke="#46585b" stroke-width="3" class="part pA pK pB pW"><path d="M520 412h64v34h-64z"/><path d="M533 412v34M546 412v34M559 412v34M572 412v34"/></g>
+<!-- lagnir -->
+<g class="part pA pK" fill="none" stroke-width="6"><path stroke="#e5482d" class="flow" d="M650 454H330"/></g>
+<!-- sellur -->
+<g class="part pA pB"><path fill="#38502c" d="M40 474h200l16 10H26z"/><path stroke="#6d5a44" stroke-width="7" d="M70 476v-50M206 476v-50"/>
+<path fill="#16385c" d="M34 440 72 350h178l-38 90z"/><path stroke="#7fb2e0" stroke-width="2.5" fill="none" d="M34 440 72 350h178l-38 90zM53 395h178M78 440l38-90M123 440l38-90M168 440l38-90"/>
+<path fill="none" stroke="#ffd04a" stroke-width="6" class="flow" d="M212 462C240 500 300 496 640 496V440"/></g>
+<!-- rafhlöður -->
+<g class="part pA pB"><path fill="#1f3337" d="M632 380h34v66h-34z"/><path fill="#7ee0a4" d="M637 386h24v10h-24zM637 402h24v10h-24z"/><path fill="#4b6266" d="M637 418h24v10h-24z"/></g>
+<!-- hitakútur -->
+<g class="part pA pK"><path fill="#fff" stroke="#46585b" stroke-width="3" d="M690 352q0-14 18-14t18 14v94h-36z"/><path fill="#e5482d" d="M694 372h28v44h-28z"/></g>
+<!-- varmadæla úti -->
+<g class="part pA pB pW sid"><path fill="#4a653c" d="M776 470h96l10 9H766z"/><path fill="#e9eeee" stroke="#46585b" stroke-width="3" d="M780 392h84v76h-84z"/><circle cx="814" cy="430" r="26" fill="#33474b"/><path stroke="#c7d5d6" stroke-width="5" stroke-linecap="round" d="M814 408v44M792 430h44"/></g>
+<g class="part pA"><path stroke="#e5482d" stroke-width="6" fill="none" class="flow" d="M780 440h-54"/></g>
+<g class="part pB"><path stroke="#e5482d" stroke-width="6" fill="none" class="flow" d="M820 392V246H370v62"/><path fill="#fff" stroke="#46585b" stroke-width="3" d="M328 312h84v28h-84z"/><path stroke="#e5482d" stroke-width="4" fill="none" stroke-linecap="round" d="M342 350q-6 14 4 26M368 350q-6 14 4 26M394 350q-6 14 4 26"/></g>
+<!-- rekaviður -->
+<g class="part pK pM"><g stroke="#4c4237" stroke-width="2.5"><path fill="#b7a78f" d="M40 432h180a13 13 0 0 1 0 26H40a13 13 0 0 1 0-26z"/><path fill="#a39279" d="M70 408h170a12 12 0 0 1 0 24H70a12 12 0 0 1 0-24z"/><path fill="#c7b89f" d="M94 384h120a12 12 0 0 1 0 24H94a12 12 0 0 1 0-24z"/><circle cx="220" cy="445" r="13" fill="#e3d6bf"/><circle cx="240" cy="420" r="12" fill="#e3d6bf"/><circle cx="214" cy="396" r="12" fill="#e3d6bf"/></g></g>
+<!-- ketill -->
+<g class="part pK"><path fill="#33474b" d="M630 372h48v76h-48z"/><path fill="#ffd04a" d="M654 400c14 14 14 22 10 32h-20c-6-12 2-16 10-32z"/><path stroke="#33474b" stroke-width="10" fill="none" d="M654 372v-60h-49v-60"/></g>
+<!-- kamína -->
+<g class="part pM"><path fill="#33474b" d="M530 366h64v78h-64z"/><path fill="#ffd04a" d="M562 384c18 18 18 32 12 46h-26c-8-16 4-24 14-46z"/><path stroke="#33474b" stroke-width="10" fill="none" d="M594 366h11V250"/></g>
+<g class="part pK pM" fill="none" stroke="#f2f6f5" stroke-width="12" stroke-linecap="round" opacity=".75"><path d="M606 104c-14-20 20-32 4-54"/></g>
+<!-- gasofn og vatnshitari -->
+<g class="part pW"><path fill="#33474b" d="M398 384h33v60h-33z"/><path fill="#ff9d3c" d="M403 391h23v26h-23z"/><path stroke="#ffd04a" stroke-width="3" d="M403 400h23M403 409h23"/><path fill="#fff" stroke="#46585b" stroke-width="3" d="M637 336h36v60h-36z"/><path fill="#e5482d" d="M655 352c10 10 10 17 7 25h-14c-4-9 1-14 7-25z"/><path stroke="#24465f" stroke-width="4" fill="none" d="M673 384h15q18 0 18-14"/></g>
+<!-- gas -->
+<g class="part pB pM pW"><path fill="#4f7fa8" stroke="#24465f" stroke-width="3" d="M690 390q0-14 16-14t16 14v56h-32z"/><path fill="#24465f" d="M700 364h12v12h-12z"/></g>
+<!-- lína -->
+<g class="part pW"><path stroke="#4c4237" stroke-width="9" d="M80 474V214M212 474V240"/><path stroke="#4c4237" stroke-width="6" d="M50 236h60M184 260h56"/><path stroke="#24393d" stroke-width="4" stroke-dasharray="12 9" fill="none" d="M0 226q40 16 80 10 70 34 132 24 60 30 92 40"/></g>
+<g id="mks" font-weight="800" font-size="24" text-anchor="middle"></g>
+</svg>
+<p class="s dim" style="margin-top:8px">Skýringarmynd, ekki teikning af húsinu. Litur herbergja sýnir hve hlý þau verða.</p>
+<div class="pc" id="pc"></div>
+</div>
+<div>
+<fieldset><legend>Skýringar</legend><div class="pick"><label><input type="radio" name="lv" id="lv0" checked><span>Einfaldar</span></label><label><input type="radio" name="lv" id="lv1"><span>Tæknilegar</span></label></div></fieldset>
+<ol class="steps" id="steps"></ol>
+</div></div>
+</header>
+
+<section class="soft" id="hagkvaemni">
+<h2>Hvaða leið er hagkvæmust?</h2>
+<p><span>Svarið fer eftir því hvenær rafmagn kemur frá virkjun, hve lengi rekinn dugar og hvers virði hlýtt hús er. Breyttu forsendunum og sjáðu hvernig samanburðurinn breytist.</span></p>
+<div class="two" style="margin-top:24px"><div>
+<label class="rng">Rafmagn kemur <b id="oG"></b><input type="range" id="G" min="1" max="21" value="10"></label>
+<div class="pick" style="margin-bottom:18px"><button type="button" data-g="4">2031</button><button type="button" data-g="10">Eftir 10 ár</button><button type="button" data-g="21">Aldrei</button></div>
+<label class="rng">Verð á rafmagni þegar það kemur <b id="oP"></b><input type="range" id="P" min="5" max="40" value="20"></label>
+<fieldset><legend>Tímabil sem reiknað er yfir</legend><div class="pick"><label><input type="radio" name="N" id="n15" checked><span>15 ár</span></label><label><input type="radio" name="N" id="n20"><span>20 ár</span></label><label><input type="radio" name="N" id="n25"><span>25 ár</span></label></div></fieldset>
+<label class="rng">Virði hita og rafmagns þangað til <b id="oV"></b><input type="range" id="V" min="0" max="60" step="5" value="35"></label>
+<label class="rng">Rekinn dugar fyrir <b id="oW"></b><input type="range" id="W" min="0" max="100" step="5" value="100"></label>
+<label class="rng">Gas hitar á biðtímanum <b id="oY"></b><input type="range" id="Y" min="0" max="100" step="5" value="50"></label>
+<label class="rng">Dagar í húsinu á ári <b id="oD"></b><input type="range" id="D" min="30" max="150" value="76"></label>
+<label class="rng">Viðbót fyrir iðnaðarmenn og flutning <b id="oX"></b><input type="range" id="X" min="0" max="50" step="5" value="0"></label>
+<label class="chk"><input type="checkbox" id="sty" checked>Reikna með 1,5 m.kr. styrk til varmadælu</label>
+<p class="s dim">Fjöldi sella og rafhlaða kemur úr <a href="#sol">reiknivélinni hér á eftir</a>. Vanti rafmagn þar skilar varmadælan minni hita hér.</p>
+</div><div>
+<h3>Heildarkostnaður yfir tímabilið</h3>
+<p class="s dim">Dökkt: stofnkostnaður eftir styrk. Ljóst: rekstur, gas og endurnýjun, og varmadæla þegar rafmagn kemur ef beðið er.</p>
+<div id="cT"></div>
+<h3 style="margin-top:26px">Hvað skila sér margar krónur af hverjum 100?</h3>
+<p class="s dim">Lárétt: hvenær rafmagn kemur. Fyrir ofan 100 borgar leiðin sig upp á tímabilinu.</p>
+<div class="chart" id="cR"></div>
+
+</div></div>
+<div class="scroll" style="margin-top:22px"><table class="stack" id="tb"><thead><tr><th>Leið</th><th>Stofnkostnaður</th><th>Kostnaður á hvern dag með hita</th><th>Rekstur á ári</th><th>Uppgreiðsla án virkjunar</th><th>Hitar húsið</th></tr></thead><tbody></tbody></table></div>
+<p id="econ" style="margin-top:18px"></p>
+<p><b>Verð á katli og kamínu er áætlun, ekki tilboð.</b> 1,5 m.kr. fyrir ketil er úr skjali hússins og 900.000 kr. fyrir kamínu er ágiskun. Við kamínu og loft-í-loft dælu bætist gashitari fyrir vatn á 124.900 kr.</p>
+<p class="s dim"><span>Skil og uppgreiðsla miðast við virði hitans sem þú velur, ekki sparnað frá því sem var. Rekaviðurinn er ókeypis, svo varmadæla sparar engar krónur á móti honum. Sé virðið stillt á 20 kr/kWst er miðað við keypt rafmagn af almennu neti. Ekki er reiknað með keyptum eldivið, því of langt og dýrt er að flytja hann. Dugi rekinn ekki verður húsið kaldara. Viðurinn er sóttur á rekann og ættin sér sjálf um að saga og höggva, svo hann er reiknaður án kostnaðar. Ágiskanir, ekki úr gögnum hússins: virði hita (35 kr/kWst, svipað og <a href="https://heidmork.is/verslun/">ódýr keyptur viður</a> myndi kosta án flutnings) og hve stóran hluta hússins kamína, loft-í-loft dæla og gasofn hita. Gasið er reiknað á <a href="https://www.neytandinn.is/i/dictionary-entry/id-121061">7.495 kr. fyrir 10 kg</a> (júlí 2026), sem gerir um 58 kr. á kWst. Verð á <a href="https://bilaroghjolhysi.is/vara/gasofn-windflame-42kw/">gasofni</a> og <a href="https://bilaroghjolhysi.is/vara/gasvatnshitari-pro-lx-11l/">gashitara fyrir vatn</a> er úr vefverslun, án uppsetningar og flutnings.</span></p>
+</section>
+
+
+<section id="grunnmynd">
+<h2>Grunnmynd: hvert nær hitinn?</h2>
+<p><span>Húsið er langt og hólfað, og steinveggir skilja herbergin að. Þess vegna skiptir miklu hvort hitinn kemur frá einum stað eða fer í ofna um allt hús.</span></p>
+<div class="two" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:24px" id="grw"><div>
+<div class="pick" style="margin-bottom:16px"><label><input type="radio" name="gr" id="grM" checked><span>Kamína</span></label><label><input type="radio" name="gr" id="grB"><span>Loft í loft</span></label><label><input type="radio" name="gr" id="grA"><span>Ofnar um allt hús</span></label></div>
+<svg id="gr" viewBox="98 106 830 550" role="img" aria-label="Grunnmynd hússins með áætlaðri hlýju í hverju herbergi" style="width:100%;height:auto;display:block"><path fill="#5d6f72" d="M102 112H567V284H922V648H102z"></path><rect x="123" y="133" width="247" height="244" fill="rgb(158,190,204)"></rect><text x="246.5" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Stofa</text><rect x="378" y="133" width="169" height="244" fill="rgb(158,190,204)"></rect><text x="462.5" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Bleika herb.</text><rect x="123" y="388" width="171" height="242" fill="rgb(158,190,204)"></rect><text x="208.5" y="515" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Hjónaherb.</text><rect x="302" y="483" width="145" height="147" fill="rgb(158,190,204)"></rect><text x="374.5" y="562.5" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Litla herb.</text><rect x="455" y="483" width="95" height="147" fill="rgb(158,190,204)"></rect><text x="502.5" y="562.5" text-anchor="middle" font-size="17" font-weight="700" fill="#24393d" transform="rotate(-90 502.5 556.5)">Snyrting</text><rect x="556" y="483" width="139" height="147" fill="rgb(173,192,194)"></rect><text x="625.5" y="562.5" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Búr</text><rect x="703" y="483" width="78" height="147" fill="rgb(168,192,198)"></rect><text x="742" y="562.5" text-anchor="middle" font-size="17" font-weight="700" fill="#24393d" transform="rotate(-90 742 556.5)">Kyndiklefi</text><rect x="788" y="483" width="116" height="147" fill="rgb(173,192,194)"></rect><text x="846" y="562.5" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Þvottahús</text><rect x="640" y="304" width="264" height="169" fill="rgb(255,205,140)"></rect><text x="772" y="394.5" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Eldhús</text><rect x="562" y="304" width="70" height="73" fill="rgb(168,192,198)"></rect><text x="597" y="346.5" text-anchor="middle" font-size="17" font-weight="700" fill="#24393d" transform="rotate(-90 597 340.5)">Forstofa</text><rect x="302" y="388" width="330" height="85" fill="rgb(187,195,185)"></rect><text x="467" y="436.5" text-anchor="middle" font-size="22" font-weight="700" fill="#24393d">Gangur</text><rect x="782" y="430" width="46" height="40" rx="4" fill="#24393d"></rect><path fill="#ffd04a" d="M805 436c9 9 9 17 5 26h-10c-4-9 1-15 5-26z"></path></svg>
+<p class="s dim" style="margin-top:8px">Einfölduð eftir grunnmyndinni í skjali hússins. Litirnir eru mat, ekki mæling. Gult er hlýtt og blágrátt kalt.</p></div>
+<div><p id="grx"></p>
+<h3 style="margin-top:22px">Fyrstu dagarnir eru erfiðastir</h3>
+<p>Þetta er steinhús sem stendur óhitað allan veturinn. Veggirnir eru kaldir í gegn og drekka í sig hitann. Reynslan er að 3 til 5 daga af stífri kyndingu þurfi til að ná hrollinum úr húsinu.</p>
+<h3>Dagar úr um 5°C í 20°C, frá 1. júní</h3><div id="up"></div>
+<p class="s dim">Dökkt: dæmigert sumar. Ljóst: hægasta sumarið af 25. Ketillinn er reiknaður á 5 kW allan sólarhringinn. Hve miklum kulda steypan heldur er gróft mat, svo dagarnir gætu verið um 40% færri eða fleiri. Kamína er ekki reiknuð.</p>
+<p>Varmadælu mætti setja í gang úr síma um viku fyrir komu, ef húsið er nettengt. Ketil og kamínu þarf einhver að kynda á staðnum.</p></div></div>
+</section>
+
+<section>
+<div class="two"><div><h2>Loftið er einangrað. Hvar lekur hitinn enn?</h2>
+<p>100 mm einangrun er komin á loftið. Hún lækkaði varmatapið úr 6,0 í 3,8 kW við 4,5°C úti og 20°C inni, og allir útreikningar hér miða við hana.</p>
+<p>Loftskipti eru nú stærsti liðurinn. Þétting glugga og hurða gæti hjálpað öllum leiðum, en líka þarf að halda raka í skefjum.</p></div>
+<div><h3>Hvert fara 3,8 kW?</h3><div id="tap"></div>
+<p class="s dim">Úr varmatapsútreikningi hússins. Loftskiptin eru áætluð (0,8 á klukkustund), ekki mæld.</p></div></div>
+</section>
+
+<section class="soft" id="sol">
+<h2>Dugar sólin í Ófeigsfirði?</h2>
+<p><span>Varmadæla þarf rafmagn, líka á nóttunni og þegar þungbúið er. Líkanið keyrir húsið klukkustund fyrir klukkustund í gegnum veðrið 25 síðustu sumur, frá 1. júní til 15. ágúst. Prófaðu að bæta við sellum fyrst og rafhlöðum svo.</span></p>
+<div class="two" style="margin-top:24px"><div>
+<fieldset><legend>Byrja á</legend><div class="pick"><button type="button" data-p="20,2">Kostnaðaráætlun: 20 sellur, 2 rafhlöður</button><button type="button" data-p="20,6">Orkuútreikningur: 20 og 6</button><button type="button" data-p="30,2">Fleiri sellur: 30 og 2</button></div></fieldset>
+<label class="rng">Sólarsellur <b id="oSel"></b><input type="range" id="sel" min="10" max="40" value="30"></label>
+<label class="rng">Rafhlöður (10 kWst hver) <b id="oRaf"></b><input type="range" id="raf" min="1" max="8" value="2"></label>
+<label class="rng">Hiti inni <b id="oInn"></b><input type="range" id="inn" min="14" max="22" value="20"></label>
+<label class="rng">Nýtni varmadælu (COP) <b id="oC"></b><input type="range" id="cop" min="2.5" max="4.5" step="0.1" value="3.5"></label>
+<p class="s dim">Nýtnin 3,5 er valin forsenda, ekki uppgefin af seljanda. Skjal hússins notar 4. Talan hefur mikil áhrif, svo prófaðu 3 og 4.</p>
+</div><div aria-live="polite">
+<div class="figs"><div><div class="big" id="fSk"></div><span class="s">dagar á meðalsumri þar sem rafmagn vantar</span></div><div><div class="big" id="fVe"></div><span class="s">dagar á versta sumrinu</span></div><div><div class="big" id="fKr"></div><span class="s">m.kr. nettó fyrir hita og rafkerfi</span></div></div>
+<h3>Meðalsumar, einn reitur fyrir hvern dag</h3><div class="days" id="days"></div>
+<p class="s dim"><i class="k" style="background:var(--sun)"></i>Nóg rafmagn <i class="k" style="background:var(--red);margin-left:14px"></i>Rafmagn vantar hluta dags. Þá kólnar húsið eða varaleið tekur við.</p>
+<h3 style="margin-top:20px">Dagar þar sem rafmagn vantar, hvert sumar</h3><div class="chart" id="cY"></div>
+<p id="simMsg" class="s"></p>
+</div></div>
+<p class="s dim" style="margin-top:12px"><span>Þetta er mat, ekki loforð. Sólargögnin eru gervihnattamat fyrir um 100 km reit, ekki mæling í firðinum. Fjallaskuggi er ekki með, og reiknað er með að húsið sé orðið hlýtt 1. júní. Grindur og hleðslustýring fyrir fleiri en 20 sellur vantar í verðið.</span></p>
+</section>
+
+<section class="deep">
+<div class="two"><div><h2>Hvenær kemur rafmagn?</h2><p class="dim">Enginn veit það með vissu. Þess vegna er hægt að prófa öll ártöl, líka „aldrei“, í samanburðinum hér að ofan.</p></div>
+<div><h3>Hvalárvirkjun</h3><p>55 MW virkjun. Framkvæmdaleyfi fyrsta áfanga var fellt úr gildi vorið 2026. VesturVerk segir að framleiðsla gæti hafist 2031 ef allt gengur upp (<a href="https://bb.is/2026/07/hvalarvirkjun-undirbuningur-i-fullum-gangi/">bb.is, júlí 2026</a>). Virkjun í firðinum tryggir þó ekki heimtaug að húsinu.</p></div></div>
+</section>
+
+<section id="vidur">
+<div class="two"><div><h2>Viðarleiðin stendur og fellur með rekanum</h2>
+<p>Gögnin benda til að nýr rekaviður hafi minnkað mikið, og ekkert bendir til að hann aukist aftur. Gamli viðurinn er þó enn í fjörunni og nýtist í eldinn þótt hann henti ekki til smíða. Of langt og dýrt er að kaupa við að sunnan, svo rekinn þarf að duga.</p>
+<div class="figs"><div><div class="big" id="wK"></div><span class="s">tonn af þurrum viði á sumri í ketil</span></div><div><div class="big" id="wM"></div><span class="s">tonn í kamínu sem hitar aðallega eldhúsið</span></div></div>
+<p class="s dim">Mat út frá orkuþörf hússins. Hvað fór mikið í gamla ketilinn? Það veit einhver í ættinni.</p></div>
+<div><h3>Mælt</h3><p>Bestu gögnin sem fundust eru frá Langanesi. Af 289 sýnum þaðan eru 80% með árhringi frá 1922–1976. Fjórtán tré hættu að vaxa á níunda áratugnum og aðeins þrjú eru yngri (<a href="https://eos.org/articles/melting-sea-ice-may-mean-the-end-of-driftwood-in-iceland">Eos 2022</a>). Aldur trjáa sýnir uppruna en mælir ekki magn á ári, og engar mælingar fundust úr Ófeigsfirði.</p>
+<h3>Sagt</h3><p>Í Ófeigsfirði „dró verulega úr því uppúr aldamótum“ (<a href="https://ofeigsfjordur.is/rekavidur/">ofeigsfjordur.is</a>). Minna timbur tapast nú í Síberíu og hafísinn sem ber það hopar.</p>
+<h3>Spáð</h3><p>Reki til Íslands gæti hætt alveg um 2060. Það er spá úr loftslagslíkönum, ekki mæling (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0921818122001011">ágrip rannsóknar</a>).</p>
+<h3>Reynslan</h3><p>Rekaviður hefur hitað hús á Ströndum kynslóð fram af kynslóð.</p></div></div>
+</section>
+
+<section class="soft" id="aherslur">
+<h2>Hvað skiptir þig mestu?</h2>
+<p><span>Peningar ráða ekki öllu. Stilltu hve miklu hvert atriði skiptir og sjáðu hvaða leið passar best við þínar áherslur. Sendu svo svarið í hópinn.</span></p>
+<div class="two" style="margin-top:24px"><div id="pr"></div><div>
+<h3>Svona passar hver leið við þínar áherslur</h3><div id="rk"></div>
+<label for="note" style="font-weight:700">Hvað vantar í umræðuna?</label><textarea id="note" rows="3" placeholder="Til dæmis: hver á að sækja viðinn eftir tíu ár?"></textarea>
+<button type="button" class="go" id="copy" style="margin-top:12px">Afrita svarið mitt</button><p class="s" id="cm" role="status" style="margin-top:8px">Svarið vistast ekki á síðunni. Límdu það í fjölskylduhópinn eða tölvupóst.</p><textarea id="out" rows="7" readonly hidden aria-label="Svarið þitt"></textarea>
+<details><summary>Einkunnirnar að baki</summary><p class="s dim">Kvarði 1 til 5. Dreifing hita og heitt vatn fylgja mati skjalsins. Annað er ágiskun sem má ræða.</p><div class="scroll"><table id="sc"></table></div></details>
+</div></div>
+</section>
+
+<section>
+<h2>Það sem við þurfum að ákveða, í þessari röð</h2>
+<ol class="dec" style="margin-top:24px">
+<li><h3>Hver sækir tilboð í ketil og kamínu?</h3>Þau vantar. Án þeirra er samanburðurinn við varmadælu skakkur.</li>
+<li><h3>Viljum við lifa við viðarkyndingu áfram?</h3>Hver sækir, sagar og klýfur eftir tíu ár? Er það vinna eða hluti af því að vera þarna?</li>
+<li><h3>Hve miklu veðjum við á rafmagnið?</h3>Kaupa sólarkerfi núna, velja ódýrari leið þangað til eða bíða með gasofn?</li>
+<li><h3>Hvað má kólna marga daga?</h3>Fleiri sellur, varakamína eða sætta sig við nokkra kalda daga á sumri?</li>
+<li><h3>Viljum við nota húsið lengur á árinu?</h3>Fleiri dagar gera dýrara kerfi hagkvæmara á hvern dag.</li>
+</ol>
+</section>
+
+<footer class="deep">
+<h2>Forsendur og heimildir</h2>
+<details><summary>Hvernig er arðsemin reiknuð?</summary><p>Ávinningur er varminn sem leiðin skilar, metinn á völdu virði þar til rafmagn kemur og á rafmagnsverði eftir það. Frá dregst rekstur (1% á ári), gas og endurnýjun. Afgangurinn er borinn saman við stofnkostnað. Engir vextir eða verðbólga eru reiknuð.</p><p>Varmadæla og ketill endast 15 og 20 ár í líkaninu. Rafhlöður eru endurnýjaðar eftir 15 ár, en aðeins ef rafmagn er þá ókomið. Þegar beðið er bætast við gastæki og gas þar til rafmagn kemur, og svo varmadæla án sólarkerfis. Kostnaður við heimtaug og tengigjöld er óþekktur og ekki með.</p></details>
+<details><summary>Hvað er úr skjali hússins og hverju var bætt við?</summary><p>Varmatap, orkuþörf, verð á varmadælu og rafkerfi og áætlun um ketil eru úr skjali hússins. Við bættust hermun á sól og rafhlöðum eftir veðurgögnum, rekstrarkostnaður, gas, áætlað verð á kamínu, virði hitans og samanburður eftir því hvenær rafmagn kemur. Forsendurnar eru því ekki alveg þær sömu, og tölurnar geta verið aðrar en í skjalinu.</p></details>
+<details><summary>Gögn</summary><p>Varmatap, neysluvatn, tæki og verð eru úr skjali fjölskyldunnar um varmatap og valkosti. Hitatölur eru frá Litlu-Ávík 1996–2025. Sólargeislun er frá NASA POWER 2001–2025, stillt eftir <a href="https://www.vfi.is/media/utgafa/IJE_solarorka_2019.pdf">mælingu í Garðabæ</a>. <a href="https://bb.is/2026/05/hvalarvirkjun-seinkar-um-a-m-k-eitt-ar-vatnsdalsvirkjun-meira-knyjandi/">Frétt um seinkun Hvalárvirkjunar</a>.</p></details>
+<p class="s dim" style="margin-top:18px">Fyrstu drög, 30. desember 2026. Tölur geta breyst.</p>
+</footer>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i),nf=(n,d=0)=>{const[a,b]=Math.abs(n).toFixed(d).split('.');return(n<0&&+Math.abs(n).toFixed(d)?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'.')+(b?','+b:'')},kr=n=>nf(Math.round(n/1000)*1000)+'\u00a0kr.',mk=n=>nf(n/1e6,2);
+const dagar=n=>nf(n)+(n%10===1&&n%100!==11?' dagur':' dagar'),ara=n=>nf(n)+' ár';
+const SOL={A:'Sólarsellur|Búa til rafmagn úr dagsbirtu, líka þegar skýjað er, en þá miklu minna.|455 W sellur á grind sunnan við hús, MPPT RS 450/200 hleðslustýring.',R:'Rafhlöður|Geyma rafmagnið fyrir nóttina og þungbúna daga.|LiFePO4, 51,2 V og 200 Ah, 10,2 kWst hver. Multiplus 48/15000 breytir í 230 V.'};
+const O={
+A:{n:'Loft-í-vatn varmadæla',s:'Loft í vatn',h:[1,1,1,1],hl:'öll herbergi',f:1,m:[[140,392],[649,350],[822,366],[363,382]],
+ st:[SOL.A,SOL.R,'Varmadæla|Sækir hita í útiloftið, eins og ísskápur sem snýr öfugt. Úr einni einingu af rafmagni verða um 3,5 af hita.|Samsung 8 kW, R290. COP 3,5 í líkaninu. Þörfin er 3,1 kW í upphituðum rýmum við 4,5°C úti.','Ofnar og heitt vatn|Heita vatnið fer í ofnana sem eru fyrir og í krana og sturtu.|Climatehub innieining, 28 mm einangraðar glýkóllagnir, núverandi ofnakerfi.'],
+ p:['Jafn hiti í öllum herbergjum og heitt vatn','Engin vinna við eldivið, og hægt að kveikja á með síma ef húsið er nettengt','Rafmagn fyrir ljós og tæki fylgir'],c:['Dýrasta leiðin í byrjun','Mörg tæki sem geta bilað langt frá þjónustu','Á þungbúnum dögum getur rafmagn klárast']},
+B:{n:'Loft-í-loft varmadæla',s:'Loft í loft',h:[1,.4,.15,.1],hl:'eitt rými, hin mun minna',f:.5,m:[[140,392],[649,350],[370,362],[706,350]],
+ st:[SOL.A,SOL.R,'Innieining í einu rými|Blæs heitu lofti í eitt herbergi. Langi gangurinn kemur í veg fyrir að hitinn dreifist.|Kælimiðill hitar inniloftið beint. Ein innieining, ofnakerfið nýtist ekki.','Gas fyrir heitt vatn|Vatn í sturtu og uppvask þarf að hita með gasi.|Gegnumstreymishitari, um 9 kWst varma á dag.'],
+ p:['Aðeins ódýrari en loft-í-vatn','Hitar stofuna hratt','Rafmagn fyrir ljós og tæki fylgir'],c:['Svefnherbergi og eldhús verða köld','Heitt vatn þarf gas','Þarf sama dýra rafkerfið']},
+K:{n:'Nýr viðarketill',s:'Viðarketill',h:[1,1,1,1],hl:'öll herbergi, á meðan kynt er',f:1,m:[[150,364],[654,350],[708,322],[363,382]],
+ st:['Rekaviður|Sóttur í fjöruna, sagaður, klofinn og þurrkaður.|Þurr viður gefur um 4,15 kWst/kg við 20% raka. Reiknað með 75% nýtni.','Ketill|Stendur í kyndiklefanum, þar sem gamli ketillinn er, og hitar vatn.|Tengist núverandi lögnum. Verðið, 1,5 m.kr., er áætlun en ekki tilboð.','Hitakútur|Geymir heitt vatn í nokkra klukkutíma.|200 lítrar frá 40 í 80°C geyma um 9 kWst.','Ofnar|Dæla flytur vatnið um húsið eins og áður.|12 V hringrásardæla á 80 W sellu og rafgeymi.'],
+ p:['Þekkt kerfi og nýtir lagnirnar sem eru fyrir','Hlýtt í öllum herbergjum og heitt vatn','Þarf ekki stórt rafkerfi'],c:['Mikil vinna við eldivið, og reki minnkar','Kólnar þegar hættir að loga','Nýtist ekki ef skipt er yfir í rafmagn']},
+M:{n:'Kamína í eldhúsið',s:'Kamína',h:[.12,.25,1,.1],hl:'eldhúsið',f:.35,m:[[150,364],[562,346],[706,344]],
+ st:['Rekaviður|Minna magn en í ketil, en vinnan er sams konar.|Framleiðendur á borð við Jøtul banna rekavið úr sjó og ábyrgð getur fallið niður.','Kamína|Hitar eldhúsið og gefur eldinn sem margir sakna.|Tengd í skorsteininn. Stærð sem annaði öllu húsinu myndi ofhita eldhúsið.','Gas fyrir heitt vatn|Vatn þarf að hita með gasi.|Kamínur með vatnskáp eru til en yrðu stórar í þessu rými.'],
+ p:['Ódýr og einföld','Eldur og stemning í miðju hússins','Góð varaleið með annarri lausn, því hún þarf ekkert rafmagn'],c:['Önnur herbergi verða köld, því húsið er hólfað og langt','Tekur pláss í litlu eldhúsi','Háð því að reki dugi']},
+W:{n:'Bíða og hita með gasi',s:'Bíða',h:[.85,.25,.1,.1],hl:'herbergið þar sem gasofninn stendur',f:0,m:[[414,352],[655,424],[80,190],[822,366]],
+ st:['Færanlegur gasofn|Hitar herbergið sem þið eruð í. Hægt er að færa hann á milli herbergja, en hann hitar ekki allt húsið í einu.|4,2 kW, um 28.900 kr. Brennir 0,12 til 0,31 kg af gasi á klukkustund.','Gashitari fyrir vatn|Gefur heitt vatn í sturtu og uppvask.|Gegnumstreymishitari, 11 l/mín, um 125.000 kr. Reiknað með 9 kWst varma á dag og 85% nýtni. Þarf reykrör út.','Lína frá virkjun|Óvíst er hvenær hún kemur, eða hvort hún kemur.|Þarf virkjun, dreifikerfi og heimtaug að húsinu.','Varmadæla þegar rafmagn kemur|Sama dæla og í fyrstu leið en án sólarsella og rafhlaða. Þá hitnar allt húsið.|Rafmagnsofnar eru einfaldari en nota um 3,5 sinnum meira rafmagn.'],
+ p:['Lítil útgjöld í byrjun','Hlýja og heitt vatn strax','Ekkert sólarkerfi sem missir verðgildi ef rafmagn kemur'],c:['Gas er dýrt til lengdar, um 58 kr. á kWst, og kútana þarf að flytja í fjörðinn','Gasofn hitar eitt rými í einu og bætir raka í húsið','Ofninn brennir gasi inni, svo það þarf <a href="https://almannavarnir.is/frettir/leidbeiningar-til-ibua-sudurnesja-um-gashitun-husa">loftskipti, gasskynjara og eftirlit</a>','Biðinni gæti aldrei lokið']}};
+const ID=Object.keys(O),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('opts').innerHTML=ID.map((k,i)=>`<label><input type="radio" name="op" id="op${k}"${i?'':' checked'}><span>${O[k].s}</span></label>`).join('');
+const mix=t=>{const a=[158,190,204],b=[255,205,140];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`};
+function scene(){const k=ID.find(k=>$('op'+k).checked),o=O[k],t=$('lv1').checked;$('scene').dataset.o=k;
+ document.querySelectorAll('.room').forEach((r,i)=>r.setAttribute('fill',mix(o.h[i])));
+ $('mks').innerHTML=o.m.map(([x,y],i)=>`<g class="mk"><circle cx="${x}" cy="${y}" r="19" fill="#ffd04a" stroke="#10292e" stroke-width="3"/><text x="${x}" y="${y+8}" fill="#10292e">${i+1}</text></g>`).join('');
+ $('steps').innerHTML=o.st.map((s,i)=>{const[a,b,c]=s.split('|');return`<li><i>${i+1}</i><div><b>${a}</b><br>${t?c:b}</div></li>`}).join('')+`<li><i style="background:${mix(Math.max(...o.h))}"></i><div><b>Hlýja:</b> ${o.hl}</div></li>`;
+ $('pc').innerHTML=`<div><h3>Kostir: ${o.n}</h3><ul>${o.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Gallar</h3><ul>${o.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+
+/* ---- grunnmynd: x, y, breidd, hæð úr teikningu; hlýja við kamínu, loft-í-loft, ofna (mat) ---- */
+const RM=[['Stofa',123,133,247,244,0,1,1],['Bleika herb.',378,133,169,244,0,.1,1],['Hjónaherb.',123,388,171,242,0,.15,1],['Litla herb.',302,483,145,147,0,.1,1],['Snyrting',455,483,95,147,0,.05,1],['Búr',556,483,139,147,.15,0,.5],['Kyndiklefi',703,483,78,147,.1,0,.5],['Þvottahús',788,483,116,147,.15,0,.5],['Eldhús',640,304,264,169,1,.05,1],['Forstofa',562,304,70,73,.1,.1,.5],['Gangur',302,388,330,85,.3,.35,1]];
+const GX={M:'<b>Kamínan stæði í eldhúsinu í öðrum enda hússins.</b> Þaðan eru um átta metrar um ganginn að stofudyrunum og svefnherbergin eru innst. Eldhúsið er aðeins um 19% af hitaþörfinni. Kamínan getur haldið því heitu, en húsið er ekki gert til að hitna frá einum stað.',B:'<b>Innieiningin blæs í eitt rými, hér stofuna.</b> Lítið af hitanum kemst fram á gang og nær ekkert í eldhúsið í hinum enda hússins.',A:'<b>Loft-í-vatn varmadæla og viðarketill nota ofnana sem eru fyrir.</b> Núverandi ketill er í kyndiklefanum milli búrs og þvottahúss, og nýr ketill færi á sama stað. Heitt vatn fer í herbergin, svo skipting hússins skiptir litlu máli.'};
+function plan(){const i=['M','B','A'].findIndex(k=>$('gr'+k).checked),k='MBA'[i];
+ $('gr').innerHTML='<path fill="#5d6f72" d="M102 112H567V284H922V648H102z"/>'+RM.map(q=>{const[n,x,y,w,h]=q,f=w<100?17:22;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${mix(q[5+i])}"/>`+(n?`<text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="${f}" font-weight="700" fill="#24393d"${w<100?` transform="rotate(-90 ${x+w/2} ${y+h/2})"`:''}>${n}</text>`:'')}).join('')
+ +(i===0?'<rect x="782" y="430" width="46" height="40" rx="4" fill="#24393d"/><path fill="#ffd04a" d="M805 436c9 9 9 17 5 26h-10c-4-9 1-15 5-26z"/>':i===1?'<rect x="190" y="138" width="110" height="24" rx="4" fill="#fff" stroke="#24393d" stroke-width="3"/>':[[165,140],[425,140],[130,612],[330,612],[470,612],[690,311],[400,394]].map(([x,y])=>`<rect x="${x}" y="${y}" width="64" height="13" rx="3" fill="#d13a20"/>`).join('')+'<rect x="727" y="603" width="30" height="24" rx="3" fill="#24393d"/><path fill="#ffd04a" d="M742 606c6 6 6 11 3 17h-6c-3-6 1-10 3-17z"/>');
+ $('grx').innerHTML=GX[k]}
+
+/* ---- arðsemi ---- */
+let th=1; // hlutfall orkuþarfar sem sól og rafhlöður anna, úr hermuninni
+const v=i=>+$(i).value,F=.93;
+const raf=(s,b)=>2962284+(b-2)*402419*F+(s-20)*41524*F;
+function calc(G){const N=$('n25').checked?25:$('n20').checked?20:15,D=v('D'),x=1+v('X')/100,V=v('V'),p=v('P'),g=Math.min(G>20?99:G,N),af=N-g;
+ const heat=D*(60.4*(v('inn')-1.2)/18.8+9),el=2*D,st=$('sty').checked?1.5e6:0,tn=f=>heat*f/3112.5,wd=v('W')/100;
+ const mkR=(k,inv,ann,ren,life,elec)=>{const f=O[k].f*(elec?th:wd),dv=(heat*f+(elec?el:0)),R=N>life?ren:0,maint=inv*.01+ann,ben=dv*(V*g+p*af),net=dv*V-maint;
+  return{k,inv,ann:maint,run:maint*N+R,roi:(ben-maint*N-R)/inv*100,pay:net>0?inv/net:Infinity,f}};
+ // gas: 7.495 kr. fyrir 10 kg, 12,87 kWst/kg; vatnshitari 124.900 kr. (85% nýtni), færanlegur ofn 28.900 kr.
+ const GK=749.5/12.87,vg=9*D/.85*GK,vh=124900*x,gf=v('Y')/100,hg=(heat-9*D)*gf*GK,gt=vh+28900*x,ga=vg+hg+gt*.01;
+ const batt=v('raf')*402419*F*x,rk=raf(v('sel'),v('raf'))*x;
+ const r={A:mkR('A',1179150*x+rk-st,0,1179150*x+(g>15?batt:0),15,1),B:mkR('B',9e5*x+vh+rk-st,vg,9e5*x+vh+(g>15?batt:0),15,1),K:mkR('K',1.5e6*x,0,1.5e6*x,20),M:mkR('M',9e5*x+vh,vg,0,20)};
+ const wi=af?1179150*x:0,wa=(heat/v('cop')+el)*p+11792*x;r.W={k:'W',inv:gt,ann:af?wa:0,run:wi+(af>15?1179150*x:0)+af*wa+g*ga+(g>15?gt:0),f:gf,g,ga,kut:ga&&(vg+hg)/7495};
+ return{r,N,g,af,heat,tn}}
+function tipOn(box,t){t.style.display='block';return(x,y,s)=>{t.textContent=s;const w=box.clientWidth;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(-10,y-t.offsetHeight-12)+'px'}}
+function hover(box,at){const t=document.createElement('div');t.className='tip';box.append(t);const f=ev=>{const b=box.getBoundingClientRect(),a=at(ev.clientX-b.left);if(!a)return;tipOn(box,t)(...a)};const s=box.querySelector('svg');s.onpointermove=f;s.onpointerdown=f;s.onpointerleave=()=>t.style.display='none'}
+const gl=g=>g>20?'aldrei':`${2027+g}`;
+function lines(){const box=$('cR'),w=box.clientWidth||600,H=320,L=38,R=104,T=16,B=30,KS=['A','B','K','M'],all=[...Array(21)].map((_,i)=>calc(i+1).r);
+ const vals=all.flatMap(r=>KS.map(k=>r[k].roi)),lo=Math.min(0,Math.floor(Math.min(...vals)/50)*50),hi=Math.max(150,Math.ceil(Math.max(...vals)/50)*50),stp=(hi-lo)>400?100:50;
+ const X=g=>L+(g-1)/20*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B),G=v('G');let s='';
+ for(let q=lo;q<=hi;q+=stp)s+=`<path d="M${L} ${Y(q)}H${w-R}" stroke="var(--line)" stroke-width="${q===100?0:1}"/><text x="${L-6}" y="${Y(q)+4}" text-anchor="end">${nf(q)}</text>`;
+ s+=`<path d="M${L} ${Y(100)}H${w-R}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ for(const g of w<480?[4,10,21]:[4,8,13,21])s+=`<text x="${X(g)}" y="${H-8}" text-anchor="middle">${gl(g)}</text>`;
+ s+=`<path d="M${X(G)} ${T}V${H-B}" stroke="var(--red)" stroke-width="2"/>`;
+ const lab=KS.map(k=>({k,y:Y(all[20][k].roi)})).sort((a,b)=>a.y-b.y);lab.forEach((l,i)=>{if(i)l.y=Math.max(l.y,lab[i-1].y+17)});const ov=lab[3].y-(H-B);if(ov>0)lab.forEach(l=>l.y-=ov);for(let i=2;i>=0;i--)lab[i].y=Math.min(lab[i].y,lab[i+1].y-17);
+ for(const k of KS)s+=`<path fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" d="M${all.map((r,i)=>X(i+1).toFixed(1)+' '+Y(r[k].roi).toFixed(1)).join('L')}"/><circle cx="${X(G)}" cy="${Y(all[G-1][k].roi)}" r="5" fill="var(--${k})" stroke="var(--bg)" stroke-width="2"/>`;
+ s+=lab.map(l=>`<path d="M${w-R+4} ${l.y}h9" stroke="var(--${l.k})" stroke-width="4"/><text x="${w-R+17}" y="${l.y+4}" style="fill:var(--ink)">${O[l.k].s}</text>`).join('');
+ box.innerHTML=`<svg height="${H}" role="img" aria-label="Arðsemi fjögurra leiða eftir því hvenær rafmagn kemur. Tölurnar eru í textanum og töflunni fyrir neðan.">${s}</svg>`;
+ hover(box,x=>{const g=Math.max(1,Math.min(21,Math.round((x-L)/(w-L-R)*20)+1));return[X(g),70,`Rafmagn ${g>20?'kemur aldrei':'kemur '+gl(g)}\n`+KS.map(k=>`${O[k].s}: ${nf(all[g-1][k].roi)} kr.`).join('\n')]})}
+function econ(){const G=v('G'),c=calc(G),{r,N,g,af}=c;
+ $('oG').textContent=G>20?'aldrei':`${2027+G}, eftir ${ara(G)}`;$('oV').textContent=v('V')+' kr/kWst';$('oP').textContent=v('P')+' kr/kWst';$('oW').textContent=v('W')+'% af viðarþörf';$('oD').textContent=dagar(v('D'));$('oX').textContent=v('X')+'%';
+ const mx=Math.max(...ID.map(k=>r[k].inv+r[k].run));
+ $('cT').innerHTML=ID.map(k=>{const q=r[k],a=q.inv,b=q.run;return`<div class="hb"><div><span>${O[k].n}${k==='K'||k==='M'?' <span class="s dim">(verð er áætlun)</span>':k==='W'?` <span class="s dim">(gas í ${g>=N?'öll '+N:g} ár)</span>`:''}</span><b>${mk(a+b)} m.kr.</b></div><div class="bar"><i style="width:${a/mx*100}%;background:var(--${k})"></i><i style="width:${b/mx*100}%;background:color-mix(in srgb,var(--${k}) 45%,var(--bg))"></i></div></div>`}).join('');
+ $('tb').tBodies[0].innerHTML=ID.map(k=>{const q=r[k];return`<tr><td><i class="k" style="background:var(--${k})"></i>${O[k].n}</td><td data-l="Stofnkostnaður">${k==='K'||k==='M'?'áætlun ':''}${kr(q.inv)}</td><td data-l="Kostnaður á dag með hita">${nf(Math.round((q.inv+q.run)/(N*v('D'))/10)*10)} kr.</td><td data-l="Rekstur á ári">${k==='W'?kr(q.ga)+' með gasi'+(af?', '+kr(q.ann)+' eftir tengingu':''):kr(q.ann)}</td><td data-l="Uppgreiðsla án virkjunar">${k==='W'?'á ekki við':q.pay>99?'aldrei':nf(q.pay)+' ár'}</td><td data-l="Hitar húsið">${nf(q.f*100)}%${k==='W'&&af?' þar til rafmagn kemur':''}</td></tr>`}).join('');
+ const best=['A','B','K','M'].sort((a,b)=>r[b].roi-r[a].roi);
+ $('econ').innerHTML=`<b>Með þessum forsendum</b> skilar ${O[best[0]].n.toLowerCase()} mestu á hverja krónu, ${nf(r[best[0]].roi)} kr. af hverjum 100, miðað við að rekinn dugi fyrir ${v('W')}% af viðarþörfinni. Loft-í-vatn varmadæla skilar ${nf(r.A.roi)} kr.${th>.9?' en er sú eina sem hitar allt húsið án eldiviðar og án þess að bíða.':' og nær ekki að hita allt húsið með svona fáum sellum og rafhlöðum.'} Á meðan beðið er eftir rafmagni kostar gasið um ${kr(r.W.ga)} á ári. Það eru um ${nf(r.W.kut)} kútar (10 kg) á sumri.`;$('oY').textContent=v('Y')+'% af húsinu';
+ $('wK').textContent=nf(c.tn(1),1);$('wM').textContent=nf(c.tn(.35),1);lines()}
+
+/* ---- hermun ---- */
+function warm(a){const c1=x=>Math.min(x,30),mx=Math.max(...a.map(q=>c1(q[2])));$('up').innerHTML=a.map(([n,m,h,c])=>`<div class="hb"><div><span>${n}</span><b>${m>30?'yfir 30':nf(m,1)+'–'+(h>30?'30+':nf(h,1))} dagar</b></div><div class="bar"><i style="width:${c1(m)/mx*100}%;background:var(--${c})"></i><i style="width:${(c1(h)-c1(m))/mx*100}%;background:color-mix(in srgb,var(--${c}) 40%,var(--bg))"></i></div></div>`).join('')}
+let lik=null,gogn=null;
+function sim(){$('oSel').textContent=v('sel');$('oRaf').textContent=v('raf');$('oInn').textContent=v('inn')+'°C';
+ $('oC').textContent=nf(v('cop'),1);$('fKr').textContent=mk(1179150+raf(v('sel'),v('raf'))-($('sty').checked?1.5e6:0));
+ if(!gogn)return;const u=lik.herma(gogn,{sellur:v('sel'),rafhlodur:v('raf'),innihiti:v('inn'),cop:v('cop'),fyrsti:'06-01',sidasti:'08-15'}),n=Math.round(u.skortdagarMedal);
+ const o={sellur:v('sel'),rafhlodur:v('raf'),innihiti:v('inn'),cop:v('cop')},a=lik.upphitun(gogn,o),b=lik.upphitun(gogn,{aflgjafi:'eldur',eldurKW:5});warm([[`Varmadæla, ${v('sel')} sellur og ${v('raf')} rafhl.`,a.midgildiDagar,a.haegast,'A'],['Viðarketill',b.midgildiDagar,b.haegast,'K']]);
+ th=u.thekja;$('fSk').textContent=nf(u.skortdagarMedal,u.skortdagarMedal<9.95?1:0);$('fVe').textContent=u.skortdagarVerst;
+ $('days').innerHTML=[...Array(76)].map((_,i)=>`<i${n&&Math.floor((i+1)*n/76)>Math.floor(i*n/76)?' class="x"':''}></i>`).join('');
+ const box=$('cY'),w=box.clientWidth||600,H=150,mxx=Math.max(10,u.skortdagarVerst),bw=(w-30)/u.arin.length,Y=q=>12+(1-q/mxx)*(H-36);
+ let s=`<path d="M30 ${Y(0)}H${w}" stroke="var(--dim)"/><text x="24" y="${Y(0)+4}" text-anchor="end">0</text><text x="24" y="${Y(mxx)+4}" text-anchor="end">${mxx}</text>`;
+ u.arin.forEach((a,i)=>{const h=Y(0)-Y(a.skortdagar);if(h>0)s+=`<path fill="var(--red)" d="M${30+i*bw+1} ${Y(0)}v${-Math.max(0,h-3)}q0-3 3-3h${Math.max(0,bw-8)}q3 0 3 3v${Math.max(0,h-3)}z"/>`;if(i%6===0)s+=`<text x="${30+(i+.5)*bw}" y="${H-6}" text-anchor="middle">${a.ar}</text>`});
+ box.innerHTML=`<svg height="${H}" role="img" aria-label="Dagar þar sem rafmagn vantar hvert sumar 2001 til 2025. Meðaltal ${nf(u.skortdagarMedal,1)}, mest ${u.skortdagarVerst}.">${s}</svg>`;
+ hover(box,x=>{const i=Math.floor((x-30)/bw),a=u.arin[i];return a&&[30+(i+.5)*bw,60,`${a.ar}: ${dagar(a.skortdagar)}\nLengst í röð: ${a.lengst}`]});
+ $('simMsg').textContent=`Kerfið annar ${nf(u.thekja*100,1)}% af orkuþörfinni. Húsið þarf um ${nf(u.thorfADag)} kWst á dag og sellurnar gefa um ${nf(u.framleidslaADag)}. Lengsta skortslota í 25 sumur var ${dagar(u.lengstaSkortslota)}.`}
+const sleepMsg=t=>$('simMsg').textContent=t;
+
+/* ---- áherslur ---- */
+const C=[['Lítil útgjöld núna',[1,2,3,4,5]],['Hlýtt í öllum herbergjum',[5,2,5,1,1]],['Heitt vatn í krana og sturtu',[5,2,5,2,2]],['Sem minnst vinna',[5,4,1,2,3]],['Eldur og stemning',[1,1,3,5,1]],['Nýtist áfram ef rafmagn kemur',[4,3,1,3,5]],['Óháð rekavið',[5,5,1,2,5]],['Einfalt og auðvelt að gera við',[2,2,4,5,4]]];
+const LV=['skiptir engu','skiptir litlu','skiptir máli','skiptir mestu'];
+$('pr').innerHTML=C.map(([n],i)=>`<label class="rng">${n} <b id="ow${i}"></b><input type="range" id="w${i}" min="0" max="3" value="2"></label>`).join('');
+$('sc').innerHTML='<thead><tr><th></th>'+ID.map(k=>`<th>${O[k].s}</th>`).join('')+'</tr></thead><tbody>'+C.map(([n,s])=>`<tr><td>${n}</td>${s.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
+let rank=[];
+function prio(){const w=C.map((_,i)=>v('w'+i)),t=w.reduce((a,b)=>a+b,0);w.forEach((x,i)=>$('ow'+i).textContent=LV[x]);
+ rank=ID.map((k,j)=>({k,s:t?C.reduce((a,c,i)=>a+w[i]*(c[1][j]-1)/4,0)/t*100:0})).sort((a,b)=>b.s-a.s);
+ $('rk').innerHTML=rank.map(({k,s})=>`<div class="hb"><div><span>${O[k].n}</span><b>${nf(s)}%</b></div><div class="bar"><i style="width:${s}%;background:var(--${k})"></i></div></div>`).join('')}
+$('copy').onclick=async()=>{const t='Hitun Nýja Hússins, mínar áherslur\n'+[3,2].map(l=>{const a=C.filter((_,i)=>v('w'+i)===l).map(c=>c[0].toLowerCase());return a.length?`${LV[l][0].toUpperCase()+LV[l].slice(1)}: ${a.join(', ')}\n`:''}).join('')+'Passar best: '+rank.slice(0,3).map(r=>`${O[r.k].n} (${nf(r.s)}%)`).join(', ')+($('note').value.trim()?'\nVantar í umræðuna: '+$('note').value.trim():'');
+ try{await navigator.clipboard.writeText(t);$('cm').textContent='Afritað. Límdu það í fjölskylduhópinn eða tölvupóst.'}catch{$('out').hidden=false;$('out').value=t;$('out').select();$('cm').textContent='Afritaðu textann hér fyrir neðan.'}};
+
+let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{sim();econ()})};
+document.addEventListener('input',e=>{const i=e.target.id;if(/^(op|lv)/.test(i))scene();else if(/^gr/.test(i))plan();else if(/^w\d/.test(i))prio();else if(i!=='note'&&i!=='out')later()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-p],button[data-g]');if(!b)return;const set=(i,x)=>{$(i).value=x;$(i).dispatchEvent(new Event('input',{bubbles:true}))};if(b.dataset.g)set('G',b.dataset.g);else{const[a,c]=b.dataset.p.split(',');set('sel',a);set('raf',c)}});
+$('tap').innerHTML=[['Loftskipti',34],['Gólf',21],['Veggir',20],['Loft',11],['Gluggar',11],['Hurðir og samskeyti',4]].map(([n,q],i)=>`<div class="hb"><div><span>${n}</span><b>${q}%</b></div><div class="bar"><i style="width:${q/34*100}%;background:var(--${i?'A':'red'})"></i></div></div>`).join('');
+warm([['Varmadæla, 30 sellur og 2 rafhl.',2.7,6.6,'A'],['Viðarketill',3.3,4.3,'K']]);scene();plan();prio();sleepMsg('Sæki veðurgögn…');sim();econ();
+let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;later()}});ro.observe(document.body);
+(async()=>{try{lik=await import('./likan.js');const r=await fetch('vedurgogn.json');if(!r.ok)throw 0;gogn=await r.json();sim();econ()}catch{sleepMsg('Veðurgögnin náðust ekki, svo hermunin er óvirk. Prófaðu að endurhlaða síðuna.')}})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
